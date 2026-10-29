@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bri-Tiles | Categories</title>
+  <meta name="description" content="Browse Bri-Tiles by room — bathroom, living room, kitchen, offices and commercial interiors.">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--orange:#d95722;--deep:#302b25;--muted:#675f57;--line:#e8e2da;--sand:#f7f5f1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;width:100%;font-family:"EB Garamond",serif;color:var(--deep);background:var(--sand)}
+    button,input,textarea{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+    :focus-visible{outline:3px solid #b44013!important;outline-offset:3px}
+    .wrap{width:100%;max-width:1320px;margin:auto;padding-inline:clamp(16px,3vw,40px)}
+    .serif{letter-spacing:-.035em}.muted{color:var(--muted)}
+    .eyebrow{color:#a43e16;text-transform:uppercase;letter-spacing:.16em;font-size:.83rem;font-weight:800;margin:0}
+    .page-title{font-size:clamp(2.3rem,4.5vw,4rem);line-height:1.06;font-weight:600;letter-spacing:-.035em;margin:0}
+    .section-title{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;font-weight:600;margin:0}
+    .view{padding-block:42px 85px;min-height:480px}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;font-size:16px}
+    .action:hover{background:#a83e15}
+    .outline{background:#fff;color:var(--deep);border:1px solid var(--line)}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+    /* HEADER */
+    .header{position:sticky;top:0;z-index:40;background:#fffdfa;box-shadow:0 1px 0 var(--line)}
+    .header-main{display:flex;align-items:center;gap:20px;padding-block:13px}
+    .header-search{display:flex;flex:0 1 520px;max-width:650px;margin-left:auto;border:2px solid var(--orange);border-radius:11px;overflow:hidden;background:#fff}
+    .header-search input{min-width:0;flex:1;border:0;padding:10px 13px;outline:none;background:transparent}
+    .header-search button{background:var(--orange);color:#fff;padding:0 17px;font-weight:800;border:0}
+    .nav-strip{border-top:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,28px);min-height:46px;font-weight:700}
+    .nav-link,.category-trigger{background:none;border:0;padding:8px 0;white-space:nowrap;color:var(--deep);text-decoration:none;font-weight:700;font-size:16px}
+    .nav-link:hover,.category-trigger:hover,.nav-link.active{color:var(--orange)}
+    .nav-link.active{text-decoration:underline;text-underline-offset:6px}
+    .category-menu{position:relative;display:inline-flex;align-items:center;gap:2px}
+    .category-trigger{padding:6px 10px;font-size:16px;line-height:1;border-radius:6px;transition:background .15s,color .15s}
+    .category-trigger:hover{background:var(--sand)}
+    .category-trigger[aria-expanded="true"]{background:var(--sand);color:var(--orange)}
+    .category-dropdown{position:absolute;top:100%;left:-15px;min-width:225px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 35px #302b2525;z-index:50}
+    .category-dropdown a{display:block;padding:9px 12px;border-radius:7px;color:var(--deep);text-decoration:none;font-weight:600}
+    .category-dropdown a:hover,.category-dropdown a.active{background:var(--sand);color:var(--orange)}
+    .category-dropdown .dd-divider{height:1px;background:var(--line);margin:6px 4px}
+    .mobile-toggle{display:none;border:1px solid var(--line);padding:7px 11px;border-radius:9px;font-weight:700;background:#fff}
+    .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:var(--orange);color:#fff;font-size:12px}
+
+    /* BREADCRUMB & QUICK LINKS */
+    .breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:14px 0 0;margin:0;font-size:14px;color:var(--muted)}
+    .breadcrumb a{color:var(--orange);text-decoration:none;font-weight:700}
+    .quick-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+    .quick-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:#fff;border:1px solid var(--line);color:var(--deep);text-decoration:none;font-weight:700;font-size:14.5px}
+    .quick-links a:hover{background:var(--sand);color:var(--orange)}
+
+    /* FOOTER */
+    .footer{position:relative;background:var(--deep);color:#f8f5f1;padding:48px 0 78px}
+    .footer a{color:#f8f5f1;text-decoration:none}.footer a:hover{text-decoration:underline}
+    .footer #back-top{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:none;border:0;color:#f8f5f1;cursor:pointer}
+
+    /* CATEGORIES PAGE */
+    .cat-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;background:#f4e6d6;border-radius:20px;overflow:hidden;padding:clamp(22px,4vw,52px);margin-bottom:44px}
+    .cat-hero img{width:100%;height:100%;min-height:260px;max-height:400px;object-fit:cover;border-radius:14px;display:block;background:#e9e3da}
+    .cat-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+    .pill{border:1px solid var(--line);border-radius:100px;background:#fff;padding:9px 16px;font-weight:700;white-space:nowrap;font-size:15px;color:var(--deep)}
+    .pill:hover{background:var(--sand)}.pill.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+    .cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    @media(max-width:1000px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.cat-grid{grid-template-columns:1fr}}
+    .cat-card{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}
+    .cat-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px #302b2515;border-color:#cbb9a4}
+    .cat-card:hover .cat-card-img img{transform:scale(1.05)}
+    .cat-card-img{overflow:hidden;aspect-ratio:16/11;background:#e9e3da}
+    .cat-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+    .cat-card-body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
+    .cat-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+    .cat-card-head h3{font-size:1.35rem;font-weight:800;margin:0;line-height:1.2}
+    .cat-card-icon{flex:0 0 40px;height:40px;border-radius:10px;background:#fbe9df;color:#b44013;display:grid;place-items:center}
+    .cat-card p{margin:0 0 14px;color:var(--muted);line-height:1.55;font-size:15px}
+    .cat-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .cat-tags span{display:inline-block;padding:4px 10px;border-radius:100px;background:var(--sand);color:var(--muted);font-size:12.5px;font-weight:700}
+    .cat-card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
+    .cat-card-foot .count-badge{color:var(--orange);font-weight:800}
+    .cat-card-foot .arrow{color:var(--orange);font-size:1.15rem;font-weight:800}
+    .cat-empty{display:none;text-align:center;padding:40px 24px;background:#fff;border:1px dashed #b8a18e;border-radius:16px;color:var(--muted)}
+    .cat-empty.show{display:block}.cat-empty h3{margin:0 0 6px;color:var(--deep);font-size:1.15rem}
+    .cat-cta{margin-top:48px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--deep);color:#fff;border-radius:18px;padding:26px 28px}
+    .cat-cta h2{margin:0;font-size:1.35rem;color:#fff}
+    .cat-cta p{margin:6px 0 0;color:#e8dcd0;font-size:15px}
+    .cat-cta .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+    @media(max-width:800px){
+      .header-main{flex-wrap:wrap;gap:10px}
+      .header-search{order:3;max-width:none;flex-basis:100%;margin-left:0}
+      .mobile-toggle{display:block}
+      .nav-strip{display:none}.nav-strip.open{display:block}
+      .nav-inner{align-items:stretch;flex-direction:column;gap:0;padding-block:8px}
+      .nav-link,.category-trigger{text-align:left;width:100%;padding:10px}
+      .category-dropdown{position:static;box-shadow:none;margin:0 0 8px 12px}
+      .cat-hero{grid-template-columns:1fr;gap:20px;padding:22px}
+      .cat-hero img{min-height:200px;max-height:280px}
+    }
+    @media(max-width:540px){.desktop-label{display:none}.cat-card-body{padding:16px}.cat-card-head h3{font-size:1.2rem}}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-main">
+    <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="Bri-Tiles home">
+      <span aria-hidden="true" class="grid grid-cols-2 gap-0.5" style="transform:rotate(-12deg);width:28px;height:28px;">
+        <span style="background:#d95722"></span><span style="background:#edb17b"></span>
+        <span style="background:#b2a58f"></span><span style="background:#302b25"></span>
+      </span>
+      <span class="serif" style="font-size:44px;font-family:Garamond;color:#302b25;font-weight:600;">Bri-Tiles</span>
+    </a>
+    <form id="header-search-form" class="header-search" role="search">
+      <label for="header-search" class="sr-only">Search tiles</label>
+      <input id="header-search" type="search" placeholder="Search tiles, finishes, spaces…" aria-label="Search tiles">
+      <button type="submit">Search</button>
+    </form>
+    <a href="cart.html" class="ml-auto font-bold whitespace-nowrap" aria-label="View cart" style="color:inherit;text-decoration:none;">
+      ▣ <span class="desktop-label">Bag</span>
+      <span id="cart-count" class="count" hidden></span>
+    </a>
+    <button id="mobile-toggle" class="mobile-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation menu">☰</button>
+  </div>
+
+  <nav id="main-nav" class="nav-strip" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="nav-link" href="faq.html">FAQ</a>
+
+      <!-- Category dropdown — auto-highlights "All Categories" on this page -->
+      <div class="category-menu">
+        <a class="nav-link" href="categories.html" id="categories-top-link">Categories</a>
+        <button id="category-trigger" class="category-trigger" type="button"
+                aria-expanded="false" aria-controls="category-dropdown"
+                aria-haspopup="true" aria-label="Open category menu">
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <div id="category-dropdown" class="category-dropdown" hidden role="menu">
+          <a href="gallery.html?filter=all" data-category="all" role="menuitem">★ All Categories</a>
+          <div class="dd-divider" role="separator"></div>
+          <a href="gallery.html?filter=bathroom" data-category="bathroom" role="menuitem">Bathroom</a>
+          <a href="gallery.html?filter=living" data-category="living" role="menuitem">Living Room</a>
+          <a href="gallery.html?filter=kitchen" data-category="kitchen" role="menuitem">Kitchen</a>
+          <a href="gallery.html?filter=offices" data-category="offices" role="menuitem">Offices</a>
+          <a href="gallery.html?filter=commercial" data-category="commercial" role="menuitem">Commercial Houses</a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link" href="shop.html">Shop</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="view wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li aria-hidden="true">›</li>
+        <li><a href="shop.html">Shop</a></li>
+        <li aria-hidden="true">›</li>
+        <li aria-current="page">Categories</li>
+      </ol>
+    </nav>
+
+    <div class="quick-links" aria-label="Quick links">
+      <a href="index.html"><i data-lucide="home"></i> Home</a>
+      <a href="shop.html"><i data-lucide="shopping-bag"></i> Shop</a>
+      <a href="gallery.html"><i data-lucide="image"></i> Gallery</a>
+      <a href="about.html"><i data-lucide="info"></i> About</a>
+      <a href="faq.html"><i data-lucide="help-circle"></i> FAQ</a>
+      <a href="contact.html"><i data-lucide="mail"></i> Contact</a>
+      <a href="cart.html"><i data-lucide="shopping-cart"></i> Bag</a>
+    </div>
+
+    <div class="cat-hero" style="margin-top:24px;">
+      <div>
+        <p class="eyebrow" style="margin-bottom:8px;">Curated collections</p>
+        <h1 class="page-title" style="margin-bottom:14px;">A finish for every room.</h1>
+        <p class="muted" style="font-size:16px;line-height:1.7;margin:0 0 22px;max-width:34rem;">Explore considered surfaces for calm bathrooms, characterful kitchens, welcoming living rooms, focused offices, and polished commercial spaces.</p>
+        <a href="#all-categories" class="action">Browse categories ↓</a>
+      </div>
+      <img src="Tiles/displlly.jpg" alt="Marble and ceramic tiles arranged with plants" loading="lazy">
+    </div>
+
+    <section id="all-categories" aria-labelledby="all-categories-title">
+      <p class="eyebrow" style="margin-bottom:8px;">All categories</p>
+      <h2 id="all-categories-title" class="section-title" style="margin-bottom:20px;">Choose a space.</h2>
+
+      <div class="cat-filter" role="group" aria-label="Filter categories">
+        <button class="pill active" data-filter="all" aria-pressed="true">All spaces</button>
+        <button class="pill" data-filter="residential" aria-pressed="false">Residential</button>
+        <button class="pill" data-filter="commercial" aria-pressed="false">Commercial</button>
+        <button class="pill" data-filter="wet" aria-pressed="false">Wet areas</button>
+      </div>
+
+      <!-- Cards link to gallery.html?filter=… for consistency with dropdown -->
+      <div class="cat-grid" id="cat-grid">
+
+        <a class="cat-card" href="gallery.html?filter=bathroom" data-tags="residential wet">
+          <div class="cat-card-img"><img src="Tiles/FB_IMG_1791567029128.jpg" alt="Bathroom" loading="lazy"></div>
+          <div class="cat-card-body">
+            <div class="cat-card-head"><h3>Bathroom</h3><span class="cat-card-icon"><i data-lucide="droplets"></i></span></div>
+            <p>Calm, water-safe surfaces — porcelain, mosaics, stone-look tiles.</p>
+            <div class="cat-tags"><span>Wall tiles</span><span>Floor tiles</span><span>Mosaics</span></div>
+            <div class="cat-card-foot"><span class="count-badge">6 photographs</span><span class="arrow">→</span></div>
+          </div>
+        </a>
+
+        <a class="cat-card" href="gallery.html?filter=living" data-tags="residential">
+          <div class="cat-card-img"><img src="Tiles/FB_IMG_1792325235648.jpg" alt="Living room" loading="lazy"></div>
+          <div class="cat-card-body">
+            <div class="cat-card-head"><h3>Living Room</h3><span class="cat-card-icon"><i data-lucide="sofa"></i></span></div>
+            <p>Warm flooring and statement surfaces that anchor everyday living.</p>
+            <div class="cat-tags"><span>Wood-look</span><span>Marble-look</span><span>Patterned</span></div>
+            <div class="cat-card-foot"><span class="count-badge">6 photographs</span><span class="arrow">→</span></div>
+          </div>
+        </a>
+
+        <a class="cat-card" href="gallery.html?filter=kitchen" data-tags="residential wet">
+          <div class="cat-card-img"><img src="Tiles/FB_IMG_1792324439186.jpg" alt="Kitchen" loading="lazy"></div>
+          <div class="cat-card-body">
+            <div class="cat-card-head"><h3>Kitchen</h3><span class="cat-card-icon"><i data-lucide="utensils"></i></span></div>
+            <p>Durable, easy-clean backsplashes and floors for daily cooking.</p>
+            <div class="cat-tags"><span>Backsplash</span><span>Floor tiles</span><span>Patterned</span></div>
+            <div class="cat-card-foot"><span class="count-badge">6 photographs</span><span class="arrow">→</span></div>
+          </div>
+        </a>
+
+        <a class="cat-card" href="gallery.html?filter=offices" data-tags="commercial">
+          <div class="cat-card-img"><img src="Tiles/FB_IMG_1792325370748.jpg" alt="Office" loading="lazy"></div>
+          <div class="cat-card-body">
+            <div class="cat-card-head"><h3>Offices</h3><span class="cat-card-icon"><i data-lucide="briefcase"></i></span></div>
+            <p>Large-format porcelain and low-maintenance surfaces.</p>
+            <div class="cat-tags"><span>Large-format</span><span>Matte porcelain</span></div>
+            <div class="cat-card-foot"><span class="count-badge">6 photographs</span><span class="arrow">→</span></div>
+          </div>
+        </a>
+
+        <a class="cat-card" href="gallery.html?filter=commercial" data-tags="commercial wet">
+          <div class="cat-card-img"><img src="Tiles/FB_IMG_1791251368286.jpg" alt="Commercial" loading="lazy"></div>
+          <div class="cat-card-body">
+            <div class="cat-card-head"><h3>Commercial Houses</h3><span class="cat-card-icon"><i data-lucide="building-2"></i></span></div>
+            <p>High-traffic flooring and impact-resistant surfaces.</p>
+            <div class="cat-tags"><span>High traffic</span><span>Polished</span></div>
+            <div class="cat-card-foot"><span class="count-badge">6 photographs</span><span class="arrow">→</span></div>
+          </div>
+        </a>
+
+        <a class="cat-card" href="gallery.html?filter=surfaces" data-tags="residential commercial">
+          <div class="cat-card-img"><img src="Tiles/FB_IMG_1792324526565.jpg" alt="Decorative" loading="lazy"></div>
+          <div class="cat-card-body">
+            <div class="cat-card-head"><h3>Decorative &amp; Pattern</h3><span class="cat-card-icon"><i data-lucide="sparkles"></i></span></div>
+            <p>Bold geometric motifs and mosaics that bring character.</p>
+            <div class="cat-tags"><span>Mosaic</span><span>Geometric</span></div>
+            <div class="cat-card-foot"><span class="count-badge">5 photographs</span><span class="arrow">→</span></div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="cat-empty" id="cat-empty"><h3>No categories in this filter</h3><p>Try "All spaces".</p></div>
+      <p class="muted" style="font-size:15px;margin-top:14px;" id="cat-count" aria-live="polite">6 categories</p>
+    </section>
+
+    <div class="cat-cta">
+      <div><h2>Not sure which room to start with?</h2><p>Browse the full tile catalogue instead.</p></div>
+      <div class="cta-actions">
+        <a href="shop.html" class="action">Shop all tiles ↗</a>
+        <a href="gallery.html" class="action outline">See the gallery ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap grid md:grid-cols-3 gap-8">
+    <div>
+      <p class="serif" style="font-size:28px;color:#f8f5f1;font-weight:600;">Bri-Tiles</p>
+      <p class="text-[#d5cbc0] mt-3">Thoughtful tiles for lived-in spaces. An illustrative storefront.</p>
+      <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+    </div>
+
+    <nav aria-label="Footer links" class="flex flex-wrap content-start gap-x-5 gap-y-3">
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Bag</a>
+    </nav>
+
+    <div>
+      <p class="font-bold mb-3" style="color:#f8f5f1;">Follow Bri-Tiles</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-2">
+        <a href="https#" onclick="alert('Tiktok is coming soon!'); return false;"
+           class="inline-flex items-center gap-1 underline"><i data-lucide="music-2"></i><span>TikTok</span></a>
+        <a href="https#" onclick="alert('YouTube is coming soon!'); return false;"
+           class="inline-flex items-center gap-1 underline"><i data-lucide="youtube"></i><span>YouTube</span></a>
+        <a href="https#" onclick="alert('Facebook is coming soon!'); return false;"
+           class="inline-flex items-center gap-1 underline"><i data-lucide="facebook"></i><span>Facebook</span></a>
+      </div>
+      <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+      <button id="back-top" type="button" class="underline mt-4 block mx-auto">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  "use strict";
+  var pills   = Array.prototype.slice.call(document.querySelectorAll(".cat-filter .pill"));
+  var cards   = Array.prototype.slice.call(document.querySelectorAll("#cat-grid .cat-card"));
+  var emptyEl = document.getElementById("cat-empty");
+  var countEl = document.getElementById("cat-count");
+  var total   = cards.length;
+
+  function setFilter(value) {
+    pills.forEach(function (p) {
+      var active = p.getAttribute("data-filter") === value;
+      p.classList.toggle("active", active);
+      p.setAttribute("aria-pressed", String(active));
+    });
+    var visible = 0;
+    cards.forEach(function (card) {
+      var tags = (card.getAttribute("data-tags") || "").split(/\s+/);
+      var match = (value === "all") || tags.indexOf(value) !== -1;
+      card.style.display = match ? "" : "none";
+      if (match) visible++;
+    });
+    if (emptyEl) emptyEl.classList.toggle("show", visible === 0);
+    if (countEl) {
+      countEl.textContent = visible + (visible === 1 ? " category" : " categories") +
+                            (visible === total ? "" : " (of " + total + ")");
+    }
+  }
+
+  pills.forEach(function (p) {
+    p.addEventListener("click", function () { setFilter(p.getAttribute("data-filter")); });
+  });
+
+  if (countEl) countEl.textContent = total + " categories";
+})();
+</script>
+
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Mobile hamburger ---------- */
+  var mobile = document.getElementById("mobile-toggle");
+  var nav    = document.getElementById("main-nav");
+  if (mobile && nav) {
+    mobile.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      mobile.setAttribute("aria-expanded", String(open));
+    });
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("open");
+        mobile.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* ---------- Category dropdown ---------- */
+  function initCategoryDropdown() {
+    var menu     = document.querySelector(".category-menu");
+    var trigger  = document.getElementById("category-trigger");
+    var dropdown = document.getElementById("category-dropdown");
+    var topLink  = document.getElementById("categories-top-link");
+    if (!menu || !trigger || !dropdown) return;
+
+    function open() {
+      dropdown.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+    }
+    function close() {
+      dropdown.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+    }
+
+    /* Chevron toggles */
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      dropdown.hidden ? open() : close();
+    });
+
+    /* Outside click closes */
+    document.addEventListener("click", function (e) {
+      if (dropdown.hidden) return;
+      if (!menu.contains(e.target)) close();
+    });
+
+    /* Escape closes + refocuses */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !dropdown.hidden) { close(); trigger.focus(); }
+    });
+
+    /* Close immediately on link click */
+    Array.prototype.forEach.call(dropdown.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", function () { close(); });
+    });
+
+    /* Tab out closes */
+    menu.addEventListener("focusout", function (e) {
+      if (dropdown.hidden) return;
+      var next = e.relatedTarget;
+      if (!next || !menu.contains(next)) close();
+    });
+
+    /* ---------- Auto-highlight current page ---------- */
+    var currentPath = window.location.pathname.split("/").pop() || "index.html";
+    var params      = new URLSearchParams(window.location.search);
+    var activeFilter = params.get("filter");
+
+    /* Top "Categories" link active on categories.html and category-*.html */
+    var isCategoryPage =
+      currentPath === "categories.html" ||
+      /^category-.*\.html$/.test(currentPath);
+
+    if (topLink) {
+      if (isCategoryPage) {
+        topLink.classList.add("active");
+        topLink.setAttribute("aria-current", "page");
+      } else {
+        topLink.classList.remove("active");
+        topLink.removeAttribute("aria-current");
+      }
+    }
+
+    /* Dropdown items highlight */
+    Array.prototype.forEach.call(dropdown.querySelectorAll("a"), function (a) {
+      var dataCat = a.getAttribute("data-category");
+      var isActive = false;
+
+      if (dataCat) {
+        var expectedPage = (dataCat === "all")
+          ? "categories.html"
+          : ("category-" + dataCat + ".html");
+        isActive = (expectedPage === currentPath);
+
+        /* Also highlight when viewing gallery with matching filter */
+        if (!isActive && currentPath === "gallery.html" && activeFilter) {
+          isActive = (dataCat === activeFilter);
+        }
+      } else {
+        var href = (a.getAttribute("href") || "").split("?")[0].split("/").pop();
+        isActive = (href === currentPath);
+      }
+
+      a.classList.toggle("active", isActive);
+    });
+  }
+  initCategoryDropdown();
+
+  /* ---------- Back to top ---------- */
+  var backTop = document.getElementById("back-top");
+  if (backTop) backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- Header search → shop.html?q=… ---------- */
+  var searchForm = document.getElementById("header-search-form");
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = document.getElementById("header-search");
+      var q = input ? input.value.trim() : "";
+      window.location.href = "shop.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+    });
+  }
+
+  /* ---------- Render Lucide icons ---------- */
+  if (window.lucide) window.lucide.createIcons();
+})();
+</script>
+
+</body>
+</html>

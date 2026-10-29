@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bri-Tiles | Gallery</title>
+  <meta name="description" content="Browse the Bri-Tiles inspiration gallery — bathroom, kitchen, living, office and commercial spaces, plus tile details and installation shots.">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--orange:#d95722;--deep:#302b25;--muted:#675f57;--line:#e8e2da;--sand:#f7f5f1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;width:100%;font-family:"EB Garamond",serif;color:var(--deep);background:var(--sand)}
+    button,input,textarea{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+    :focus-visible{outline:3px solid #b44013!important;outline-offset:3px}
+    .wrap{width:100%;max-width:1320px;margin:auto;padding-inline:clamp(16px,3vw,40px)}
+    .serif{letter-spacing:-.035em}.muted{color:var(--muted)}
+    .eyebrow{color:#a43e16;text-transform:uppercase;letter-spacing:.16em;font-size:.83rem;font-weight:800;margin:0}
+    .page-title{font-size:clamp(2.3rem,4.5vw,4rem);line-height:1.06;font-weight:600;letter-spacing:-.035em;margin:0}
+    .view{padding-block:42px 85px;min-height:480px}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;font-size:16px}
+    .action:hover{background:#a83e15}
+    .outline{background:#fff;color:var(--deep);border:1px solid var(--line)}
+    .outline:hover{background:#f3eee8}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+    /* HEADER */
+    .header{position:sticky;top:0;z-index:40;background:#fffdfa;box-shadow:0 1px 0 var(--line)}
+    .header-main{display:flex;align-items:center;gap:20px;padding-block:13px}
+    .header-search{display:flex;flex:0 1 520px;max-width:650px;margin-left:auto;border:2px solid var(--orange);border-radius:11px;overflow:hidden;background:#fff}
+    .header-search input{min-width:0;flex:1;border:0;padding:10px 13px;outline:none;background:transparent}
+    .header-search button{background:var(--orange);color:#fff;padding:0 17px;font-weight:800;border:0}
+    .nav-strip{border-top:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,28px);min-height:46px;font-weight:700}
+    .nav-link,.category-trigger{background:none;border:0;padding:8px 0;white-space:nowrap;color:var(--deep);text-decoration:none;font-weight:700;font-size:16px}
+    .nav-link:hover,.category-trigger:hover,.nav-link.active{color:var(--orange)}
+    .nav-link.active{text-decoration:underline;text-underline-offset:6px}
+    .category-menu{position:relative;display:inline-flex;align-items:center;gap:2px}
+    .category-trigger{padding:6px 10px;font-size:16px;line-height:1;border-radius:6px;transition:background .15s,color .15s}
+    .category-trigger:hover{background:var(--sand)}
+    .category-trigger[aria-expanded="true"]{background:var(--sand);color:var(--orange)}
+    .category-dropdown{position:absolute;top:100%;left:-15px;min-width:225px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 35px #302b2525;z-index:50}
+    .category-dropdown a{display:block;padding:9px 12px;border-radius:7px;color:var(--deep);text-decoration:none;font-weight:600}
+    .category-dropdown a:hover,.category-dropdown a.active{background:var(--sand);color:var(--orange)}
+    .category-dropdown .dd-divider{height:1px;background:var(--line);margin:6px 4px}
+    .mobile-toggle{display:none;border:1px solid var(--line);padding:7px 11px;border-radius:9px;font-weight:700;background:#fff}
+    .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:var(--orange);color:#fff;font-size:12px}
+
+    /* FOOTER */
+    .footer{position:relative;background:var(--deep);color:#f8f5f1;padding:48px 0 78px}
+    .footer a{color:#f8f5f1;text-decoration:none}.footer a:hover{text-decoration:underline}
+    .footer #back-top{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:none;border:0;color:#f8f5f1;cursor:pointer}
+
+    /* GALLERY */
+    .gal-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;margin-bottom:36px}
+    .gal-hero img{width:100%;height:280px;object-fit:cover;border-radius:18px;display:block;background:#e9e3da}
+    .gal-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+    .pill{border:1px solid var(--line);border-radius:100px;background:#fff;padding:9px 16px;font-weight:700;white-space:nowrap;font-size:15px;color:var(--deep)}
+    .pill:hover{background:var(--sand)}.pill.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+    .gal-count{color:var(--muted);font-size:15px;margin:0 0 18px}
+
+    /* Filter banner (shown when ?filter= is active) */
+    .gal-banner{display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;margin:0 0 18px;background:#fbe9df;border:1px solid #e9cbb9;border-radius:12px;font-size:15px}
+    .gal-banner.show{display:flex}
+    .gal-banner strong{color:#a43e16}
+    .gal-banner a{margin-left:auto;color:#a43e16;font-weight:800;text-decoration:underline;white-space:nowrap}
+
+    .gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    @media(max-width:1000px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.gal-grid{grid-template-columns:1fr;gap:14px}}
+    .gal-card{position:relative;overflow:hidden;border-radius:16px;background:#e9e3da;border:1px solid var(--line);cursor:pointer;transition:transform .25s,box-shadow .25s;display:block;margin:0}
+    .gal-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #302b2515}
+    .gal-card img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s ease,filter .3s ease}
+    .gal-card:hover img{transform:scale(1.06);filter:saturate(1.1)}
+    .gal-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 16px;background:linear-gradient(to top,#000000cc 0%,#00000088 45%,#00000000 100%);color:#fff}
+    .gal-card figcaption strong{display:block;font-size:1.05rem;font-weight:800;line-height:1.2;margin-bottom:3px}
+    .gal-card figcaption p{margin:0;font-size:14px;color:#e8dcd0;line-height:1.4}
+    .gal-card .zoom-badge{position:absolute;top:12px;right:12px;background:#ffffffdd;color:var(--deep);border-radius:100px;padding:6px 10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
+    .gal-card .zoom-badge svg{width:13px;height:13px;display:block;flex:0 0 13px}
+    .gal-card:hover .zoom-badge,.gal-card:focus-visible .zoom-badge{opacity:1;transform:translateY(0)}
+    .gal-empty{display:none;text-align:center;padding:40px 24px;background:#fff;border:1px dashed #b8a18e;border-radius:16px;color:var(--muted)}
+    .gal-empty.show{display:block}.gal-empty h3{margin:0 0 6px;color:var(--deep);font-size:1.15rem}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;z-index:120;background:#0a0908ee;display:none;place-items:center;padding:24px}
+    .lightbox.open{display:grid}
+    .lightbox-figure{max-width:min(1100px,96vw);max-height:90vh;display:flex;flex-direction:column;gap:12px;position:relative}
+    .lightbox-figure img{width:100%;max-height:78vh;object-fit:contain;border-radius:12px;background:#111;display:block;box-shadow:0 24px 80px #000c}
+    .lightbox-caption{color:#f3eee8;font-size:15px;line-height:1.5}
+    .lightbox-close{position:absolute;top:-52px;right:0;background:#fff;color:var(--deep);border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem;font-weight:800;display:grid;place-items:center;cursor:pointer}
+    .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:#302b25cc;color:#fff;border:1px solid #fff4;width:48px;height:48px;border-radius:50%;font-size:1.6rem;line-height:1;display:grid;place-items:center;cursor:pointer}
+    .lightbox-nav:hover{background:#302b25}
+    .lightbox-nav.prev{left:-64px}.lightbox-nav.next{right:-64px}
+    @media(max-width:820px){.lightbox-nav.prev{left:6px}.lightbox-nav.next{right:6px}}
+
+    .gal-cta{margin-top:44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--deep);color:#fff;border-radius:18px;padding:26px 28px}
+    .gal-cta h2{margin:0;font-size:1.35rem;color:#fff}
+    .gal-cta p{margin:6px 0 0;color:#e8dcd0;font-size:15px}
+    .gal-cta .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+    @media(max-width:1100px){.nav-inner{gap:13px}}
+    @media(max-width:800px){
+      .header-main{flex-wrap:wrap;gap:10px}
+      .header-search{order:3;max-width:none;flex-basis:100%;margin-left:0}
+      .mobile-toggle{display:block}
+      .nav-strip{display:none}.nav-strip.open{display:block}
+      .nav-inner{align-items:stretch;flex-direction:column;gap:0;padding-block:8px}
+      .nav-link,.category-trigger{text-align:left;width:100%;padding:10px}
+      .category-dropdown{position:static;box-shadow:none;margin:0 0 8px 12px}
+      .gal-hero{grid-template-columns:1fr;gap:20px}
+      .gal-hero img{height:220px}
+    }
+    @media(max-width:540px){.desktop-label{display:none}.gal-card figcaption{padding:18px 14px 12px}.gal-card figcaption strong{font-size:1rem}.gal-card figcaption p{font-size:13px}}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-main">
+    <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="Bri-Tiles home">
+      <span aria-hidden="true" class="grid grid-cols-2 gap-0.5" style="transform:rotate(-12deg);width:28px;height:28px;">
+        <span style="background:#d95722"></span><span style="background:#edb17b"></span>
+        <span style="background:#b2a58f"></span><span style="background:#302b25"></span>
+      </span>
+      <span class="serif" style="font-size:44px;font-family:Garamond;color:#302b25;font-weight:600;">Bri-Tiles</span>
+    </a>
+    <form id="header-search-form" class="header-search" role="search">
+      <label for="header-search" class="sr-only">Search tiles</label>
+      <input id="header-search" type="search" placeholder="Search tiles, finishes, spaces…" aria-label="Search tiles">
+      <button type="submit">Search</button>
+    </form>
+    <a href="cart.html"
+       class="ml-auto font-bold whitespace-nowrap"
+       aria-label="View cart"
+       style="color:inherit;text-decoration:none;"
+       onclick="alert('Cart is coming soon!'); return false;">
+       ▣ <span class="desktop-label">Bag</span>
+        <span id="cart-count" class="count" hidden></span>
+      </a>
+    <button id="mobile-toggle" class="mobile-toggle" type="button"
+            aria-controls="main-nav" aria-expanded="false"
+            aria-label="Open navigation menu">☰</button>
+  </div>
+
+  <nav id="main-nav" class="nav-strip" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="nav-link" href="faq.html">FAQ</a>
+
+      <!-- Category dropdown — goes to gallery.html?filter=X -->
+      <div class="category-menu">
+        <a class="nav-link" href="categories.html" id="categories-top-link">Categories</a>
+        <button id="category-trigger" class="category-trigger" type="button"
+                aria-expanded="false" aria-controls="category-dropdown"
+                aria-haspopup="true" aria-label="Open category menu">
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <div id="category-dropdown" class="category-dropdown" hidden role="menu">
+          <a href="gallery.html?filter=all" data-category="all" role="menuitem">★ All Categories</a>
+          <div class="dd-divider" role="separator"></div>
+          <a href="gallery.html?filter=bathroom" data-category="bathroom" role="menuitem">Bathroom</a>
+          <a href="gallery.html?filter=living" data-category="living" role="menuitem">Living Room</a>
+          <a href="gallery.html?filter=kitchen" data-category="kitchen" role="menuitem">Kitchen</a>
+          <a href="gallery.html?filter=offices" data-category="offices" role="menuitem">Offices</a>
+          <a href="gallery.html?filter=commercial" data-category="commercial" role="menuitem">Commercial Houses</a>
+        </div>
+      </div>
+
+      <a class="nav-link active" href="gallery.html" aria-current="page">Gallery</a>
+      <a class="nav-link" href="shop.html">Shop</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="view wrap">
+
+    <div class="gal-hero">
+      <img src="Tiles/pexels-photo-6920611.avif"
+           alt="Bathroom with marble walls and modern fixtures" loading="lazy">
+      <div>
+        <p class="eyebrow" style="margin-bottom:8px;">The inspiration journal</p>
+        <h1 class="page-title" style="margin-bottom:12px;">Spaces to inspire.</h1>
+        <p class="muted" style="font-size:16px;line-height:1.7;margin:0;max-width:34rem;">
+          Browse layered tile ideas, tactile finishes, and welcoming rooms designed to
+          spark your next project. Click any image to enlarge it and read its caption.
+        </p>
+      </div>
+    </div>
+
+    <div class="gal-filter" role="group" aria-label="Filter gallery">
+      <button class="pill active" data-gal="all" aria-pressed="true">All spaces</button>
+      <button class="pill" data-gal="bathroom" aria-pressed="false">Bathroom</button>
+      <button class="pill" data-gal="kitchen" aria-pressed="false">Kitchen</button>
+      <button class="pill" data-gal="living" aria-pressed="false">Living Room</button>
+      <button class="pill" data-gal="offices" aria-pressed="false">Offices</button>
+      <button class="pill" data-gal="commercial" aria-pressed="false">Commercial</button>
+      <button class="pill" data-gal="surfaces" aria-pressed="false">Tile details</button>
+      <button class="pill" data-gal="showroom" aria-pressed="false">Showroom</button>
+      <button class="pill" data-gal="installation" aria-pressed="false">Installation</button>
+    </div>
+
+    <!-- Filter banner (shown when ?filter= is active) -->
+    <div class="gal-banner" id="gal-banner" role="status" aria-live="polite">
+      <span>Showing: <strong id="gal-banner-label">Bathroom</strong> photographs</span>
+      <a href="gallery.html">Show all</a>
+    </div>
+
+    <p class="gal-count" id="gal-count" aria-live="polite">48 photographs</p>
+
+    <div class="gal-grid" id="gal-grid">
+
+      <!-- BATHROOM -->
+      <figure class="gal-card" data-gal="bathroom" tabindex="0" data-caption="A serene bath and understated finishes.">
+        <img src="Tiles/FB_IMG_1791251149930.jpg" alt="Minimalist bathroom with bathtub" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Bathroom retreat</strong><p>A serene bath and understated finishes.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="bathroom" tabindex="0" data-caption="White ceramic tiles and gold fixtures.">
+        <img src="Tiles/FB_IMG_1791567033841.jpg" alt="White subway tiles behind bathroom sink" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Classic subway</strong><p>White ceramic tiles and gold fixtures.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="bathroom" tabindex="0" data-caption="Marble and elegant bathroom fittings.">
+        <img src="Tiles/FB_IMG_1790873675043 - Copy.jpg" alt="Marble bathroom" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Vanity detail</strong><p>Marble and elegant bathroom fittings.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="bathroom" tabindex="0" data-caption="Contemporary fixtures against black marble.">
+        <img src="Tiles/FB_IMG_1790952647075.jpg" alt="Black marble bathroom" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Dark marble bath</strong><p>Contemporary fixtures against black marble.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="bathroom" tabindex="0" data-caption="Marble and elegant bathroom fittings.">
+        <img src="Tiles/wallrom.jpg" alt="Marble bathroom" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Vanity detail</strong><p>Marble and elegant bathroom fittings.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="bathroom" tabindex="0" data-caption="Contemporary fixtures against black marble.">
+        <img src="Tiles/FB_IMG_1791567101521.jpg" alt="Black marble bathroom" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Dark marble bath</strong><p>Contemporary fixtures against black marble.</p></figcaption>
+      </figure>
+
+      <!-- KITCHEN -->
+      <figure class="gal-card" data-gal="kitchen" tabindex="0" data-caption="Cabinets meet a considered backsplash.">
+        <img src="Tiles/displayyy.jpg" alt="Modern kitchen with tile backsplash" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Kitchen layers</strong><p>Cabinets meet a considered backsplash.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="kitchen" tabindex="0" data-caption="A tactile backsplash behind the counter.">
+        <img src="Tiles/displlay.jpg" alt="Herringbone kitchen backsplash" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Herringbone kitchen</strong><p>A tactile backsplash behind the counter.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="kitchen" tabindex="0" data-caption="A refined backsplash and golden faucet.">
+        <img src="Tiles/diszplay.jpg" alt="Kitchen with marble backsplash" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Marble &amp; brass</strong><p>A refined backsplash and golden faucet.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="kitchen" tabindex="0" data-caption="A patterned wall behind white cabinetry.">
+        <img src="Tiles/ChicGrisSet (1).png" alt="White kitchen cabinets with patterned mosaic" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Mosaic backsplash</strong><p>A patterned wall behind white cabinetry.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="kitchen" tabindex="0" data-caption="A patterned wall behind white cabinetry.">
+        <img src="Tiles/dissplay.jpg" alt="White kitchen cabinets with patterned mosaic" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Mosaic backsplash</strong><p>A patterned wall behind white cabinetry.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="kitchen" tabindex="0" data-caption="A patterned wall behind white cabinetry.">
+        <img src="Tiles/cd110a44135476757cc830d35b0e0558.jpg" alt="White kitchen cabinets with patterned mosaic" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Mosaic backsplash</strong><p>A patterned wall behind white cabinetry.</p></figcaption>
+      </figure>
+
+      <!-- LIVING -->
+      <figure class="gal-card" data-gal="living" tabindex="0" data-caption="An inviting palette for everyday life.">
+        <img src="Tiles/FB_IMG_1791567121090.jpg" alt="Modern living room with sofa" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Living room warmth</strong><p>An inviting palette for everyday life.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="living" tabindex="0" data-caption="Warm tiled flooring in natural light.">
+        <img src="Tiles/FB_IMG_1791567033841.jpg" alt="Sunlit interior with tiled floor" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Terracotta afternoon</strong><p>Warm tiled flooring in natural light.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="living" tabindex="0" data-caption="A rich interior in ambient light.">
+        <img src="Tiles/FB_IMG_1791567065011.jpg" alt="Elegant living room with ambient light" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Evening living</strong><p>A rich interior in ambient light.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="living" tabindex="0" data-caption="Comfortable seating in a modern living room.">
+        <img src="Tiles/FB_IMG_1791567033841.jpg" alt="Living room with plush sofas" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Gathering space</strong><p>Comfortable seating in a modern living room.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="living" tabindex="0" data-caption="A rich interior in ambient light.">
+        <img src="Tiles/images (15).jpeg" alt="Elegant living room with ambient light" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Evening living</strong><p>A rich interior in ambient light.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="living" tabindex="0" data-caption="Comfortable seating in a modern living room.">
+        <img src="Tiles/images (3) - Copy.jpeg" alt="Living room with plush sofas" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Gathering space</strong><p>Comfortable seating in a modern living room.</p></figcaption>
+      </figure>
+
+      <!-- OFFICES -->
+      <figure class="gal-card" data-gal="offices" tabindex="0" data-caption="Clean lines and a bright work setting.">
+        <img src="Tiles/FB_IMG_1791031150168.jpg" alt="Bright office space" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Workspace clarity</strong><p>Clean lines and a bright work setting.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="offices" tabindex="0" data-caption="A contemporary conference room.">
+        <img src="Tiles/floor.jpg" alt="Modern conference room" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Meeting room</strong><p>A contemporary conference room.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="offices" tabindex="0" data-caption="Neutral tones in a focused office.">
+        <img src="Tiles/FB_IMG_1791567073295.jpg" alt="Neutral toned office interior" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Quiet focus</strong><p>Neutral tones in a focused office.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="offices" tabindex="0" data-caption="Clean lines and a bright work setting.">
+        <img src="Tiles/wallmat.jpg" alt="Bright office space" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Workspace clarity</strong><p>Clean lines and a bright work setting.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="offices" tabindex="0" data-caption="A contemporary conference room.">
+        <img src="Tiles/images (9).jpeg" alt="Modern conference room" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Meeting room</strong><p>A contemporary conference room.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="offices" tabindex="0" data-caption="Neutral tones in a focused office.">
+        <img src="Tiles/floor.jpg" alt="Neutral toned office interior" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Quiet focus</strong><p>Neutral tones in a focused office.</p></figcaption>
+      </figure>
+
+      <!-- COMMERCIAL -->
+      <figure class="gal-card" data-gal="commercial" tabindex="0" data-caption="Marble floors in a hospitality space.">
+        <img src="Tiles/displlay.jpg" alt="Commercial interior with marble floor" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Hospitality lobby</strong><p>Marble floors in a hospitality space.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="commercial" tabindex="0" data-caption="High-traffic flooring in a retail space.">
+        <img src="Tiles/images (8).jpeg" alt="Retail space with tiled floor" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Retail floor</strong><p>High-traffic flooring in a retail space.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="commercial" tabindex="0" data-caption="High-traffic flooring in a retail space.">
+        <img src="Tiles/images (7).jpeg" alt="Retail space with tiled floor" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Retail floor</strong><p>High-traffic flooring in a retail space.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="commercial" tabindex="0" data-caption="High-traffic flooring in a retail space.">
+        <img src="Tiles/images (18).jpeg" alt="Retail space with tiled floor" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Retail floor</strong><p>High-traffic flooring in a retail space.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="commercial" tabindex="0" data-caption="High-traffic flooring in a retail space.">
+        <img src="Tiles/images (7).jpeg" alt="Retail space with tiled floor" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Retail floor</strong><p>High-traffic flooring in a retail space.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="commercial" tabindex="0" data-caption="High-traffic flooring in a retail space.">
+        <img src="Tiles/rollse.jpg" alt="Retail space with tiled floor" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Retail floor</strong><p>High-traffic flooring in a retail space.</p></figcaption>
+      </figure>
+
+      <!-- SURFACES -->
+      <figure class="gal-card" data-gal="surfaces" tabindex="0" data-caption="Close-up of a warm marble-look surface.">
+        <img src="Tiles/images (18).jpeg" alt="Marble-look tile surface" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Ivory travertine</strong><p>Close-up of a warm marble-look surface.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="surfaces" tabindex="0" data-caption="A tactile geometric pattern.">
+        <img src="Tiles/images (15).jpeg" alt="Colorful geometric mosaic" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Geometric mosaic</strong><p>A tactile geometric pattern.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="surfaces" tabindex="0" data-caption="Natural stone detail.">
+        <img src="Tiles/images (14).jpeg" alt="Natural stone tile texture" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Stone texture</strong><p>Natural stone detail.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="surfaces" tabindex="0" data-caption="Natural stone detail.">
+        <img src="Tiles/FB_IMG_1790338886955.jpg" alt="Natural stone tile texture" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Stone texture</strong><p>Natural stone detail.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="surfaces" tabindex="0" data-caption="Natural stone detail.">
+        <img src="Tiles/FB_IMG_1791251368286.jpg" alt="Natural stone tile texture" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Stone texture</strong><p>Natural stone detail.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="surfaces" tabindex="0" data-caption="Natural stone detail.">
+        <img src="Tiles/FB_IMG_1791567029128.jpg" alt="Natural stone tile texture" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Stone texture</strong><p>Natural stone detail.</p></figcaption>
+      </figure>
+
+      <!-- SHOWROOM -->
+      <figure class="gal-card" data-gal="showroom" tabindex="0" data-caption="Displayed finishes in a boutique showroom.">
+        <img src="Tiles/officee.jpg" alt="Ceramic tile samples in a showroom" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Sample wall</strong><p>Displayed finishes in a boutique showroom.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="showroom" tabindex="0" data-caption="A warm showroom arrangement.">
+        <img src="Tiles/images (5).jpeg" alt="Tiles arranged with plants" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Arrangement</strong><p>A warm showroom arrangement.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="showroom" tabindex="0" data-caption="A warm showroom arrangement.">
+        <img src="Tiles/FB_IMG_1791567073295.jpg" alt="Tiles arranged with plants" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Arrangement</strong><p>A warm showroom arrangement.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="showroom" tabindex="0" data-caption="A warm showroom arrangement.">
+        <img src="Tiles/auditorium.jpg" alt="Tiles arranged with plants" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Arrangement</strong><p>A warm showroom arrangement.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="showroom" tabindex="0" data-caption="A warm showroom arrangement.">
+        <img src="Tiles/displayyy.jpg" alt="Tiles arranged with plants" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Arrangement</strong><p>A warm showroom arrangement.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="showroom" tabindex="0" data-caption="A warm showroom arrangement.">
+        <img src="Tiles/display.jpg" alt="Tiles arranged with plants" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Arrangement</strong><p>A warm showroom arrangement.</p></figcaption>
+      </figure>
+
+      <!-- INSTALLATION -->
+      <figure class="gal-card" data-gal="installation" tabindex="0" data-caption="A tiler at work setting tile by hand.">
+        <img src="Tiles/tile9.jpg" alt="Hands installing tile" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Hands on</strong><p>A tiler at work setting tile by hand.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="installation" tabindex="0" data-caption="Careful alignment during installation.">
+        <img src="Tiles/FB_IMG_1792324490592.jpg" alt="Tile alignment during installation" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Alignment</strong><p>Careful alignment during installation.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="installation" tabindex="0" data-caption="Careful alignment during installation.">
+        <img src="Tiles/rico-grey-matt-flat-metro-wall-tiles-200x100-kitchen-wall-2300-6 - Copy.webp" alt="Tile alignment during installation" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Alignment</strong><p>Careful alignment during installation.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="installation" tabindex="0" data-caption="Careful alignment during installation.">
+        <img src="Tiles/lira-grey-gloss-flat-ceramic-indoor-wall-tile-pack-of-50-l-200mm-w-100mm~5063022629111_01i.webp" alt="Tile alignment during installation" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Alignment</strong><p>Careful alignment during installation.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="installation" tabindex="0" data-caption="Careful alignment during installation.">
+        <img src="Tiles/ChicGrisSet (1).png" alt="Tile alignment during installation" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Alignment</strong><p>Careful alignment during installation.</p></figcaption>
+      </figure>
+      <figure class="gal-card" data-gal="installation" tabindex="0" data-caption="Careful alignment during installation.">
+        <img src="Tiles/FB_IMG_1791251216759.jpg" alt="Tile alignment during installation" loading="lazy">
+        <span class="zoom-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg> View</span>
+        <figcaption><strong>Alignment</strong><p>Careful alignment during installation.</p></figcaption>
+      </figure>
+
+    </div>
+
+    <div class="gal-empty" id="gal-empty">
+      <h3>No photographs in this filter</h3>
+      <p>Try "All spaces" to see every image.</p>
+    </div>
+
+    <div class="gal-cta">
+      <div>
+        <h2>Looking for a specific finish?</h2>
+        <p>Browse the categories or shop the catalogue.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="categories.html" class="action">Browse categories ↗</a>
+        <a href="shop.html" class="action outline">Shop all tiles ↗</a>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="lightbox-figure">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="Previous image">‹</button>
+    <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="Next image">›</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap grid md:grid-cols-3 gap-8">
+    <div>
+      <p class="serif" style="font-size:28px;color:#f8f5f1;font-weight:600;">Bri-Tiles</p>
+      <p class="text-[#d5cbc0] mt-3">Thoughtful tiles for lived-in spaces. An illustrative storefront.</p>
+      <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+    </div>
+
+    <nav aria-label="Footer links" class="flex flex-wrap content-start gap-x-5 gap-y-3">
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Bag</a>
+    </nav>
+
+    <div>
+      <p class="font-bold mb-3" style="color:#f8f5f1;">Follow Bri-Tiles</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-2">
+        <a href="https#" onclick="alert('Tiktok is coming soon!'); return false;"
+           class="inline-flex items-center gap-1 underline"><i data-lucide="music-2"></i><span>TikTok</span></a>
+        <a href="https#" onclick="alert('YouTube is coming soon!'); return false;"
+           class="inline-flex items-center gap-1 underline"><i data-lucide="youtube"></i><span>YouTube</span></a>
+        <a href="https#" onclick="alert('Facebook is coming soon!'); return false;"
+           class="inline-flex items-center gap-1 underline"><i data-lucide="facebook"></i><span>Facebook</span></a>
+      </div>
+      <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+      <button id="back-top" type="button" class="underline mt-4 block mx-auto">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var pills    = Array.prototype.slice.call(document.querySelectorAll(".gal-filter .pill"));
+  var cards    = Array.prototype.slice.call(document.querySelectorAll("#gal-grid .gal-card"));
+  var emptyEl  = document.getElementById("gal-empty");
+  var countEl  = document.getElementById("gal-count");
+  var bannerEl = document.getElementById("gal-banner");
+  var bannerLbl= document.getElementById("gal-banner-label");
+  var total    = cards.length;
+
+  var lightbox      = document.getElementById("lightbox");
+  var lightboxImg   = document.getElementById("lightbox-img");
+  var lightboxCap   = document.getElementById("lightbox-caption");
+  var lightboxClose = document.getElementById("lightbox-close");
+  var lightboxPrev  = document.getElementById("lightbox-prev");
+  var lightboxNext  = document.getElementById("lightbox-next");
+
+  var currentIndex = 0;
+  var visibleList  = cards.slice();
+
+  function updateVisibleList() {
+    visibleList = cards.filter(function (c) { return c.style.display !== "none"; });
+  }
+
+  /* updateUrl = true → syncs ?filter= into the address bar (replaceState) */
+  function setFilter(value, updateUrl) {
+    pills.forEach(function (p) {
+      var active = p.getAttribute("data-gal") === value;
+      p.classList.toggle("active", active);
+      p.setAttribute("aria-pressed", String(active));
+    });
+
+    var visible = 0;
+    cards.forEach(function (card) {
+      var match = (value === "all") || card.getAttribute("data-gal") === value;
+      card.style.display = match ? "" : "none";
+      if (match) visible++;
+    });
+
+    if (emptyEl) emptyEl.classList.toggle("show", visible === 0);
+    if (countEl) {
+      countEl.textContent = visible + (visible === 1 ? " photograph" : " photographs") +
+                            (visible === total ? "" : " (of " + total + ")");
+    }
+
+    /* Banner: only shown when a specific filter is active */
+    if (bannerEl && bannerLbl) {
+      if (value === "all") {
+        bannerEl.classList.remove("show");
+      } else {
+        var lbl = value;
+        pills.forEach(function (p) {
+          if (p.getAttribute("data-gal") === value) lbl = p.textContent.trim();
+        });
+        bannerLbl.textContent = lbl;
+        bannerEl.classList.add("show");
+      }
+    }
+
+    /* Sync URL */
+    if (updateUrl === true) {
+      try {
+        var url = new URL(window.location.href);
+        if (value === "all") url.searchParams.delete("filter");
+        else url.searchParams.set("filter", value);
+        history.replaceState(null, "", url.toString());
+      } catch (e) { /* ignore for very old browsers */ }
+    }
+
+    updateVisibleList();
+  }
+
+  pills.forEach(function (p) {
+    p.addEventListener("click", function () { setFilter(p.getAttribute("data-gal"), true); });
+  });
+
+  if (countEl) countEl.textContent = total + " photographs";
+
+  /* ---- Read ?filter= on load and apply ---- */
+  (function applyInitialFilter() {
+    var params = new URLSearchParams(window.location.search);
+    var initial = (params.get("filter") || "all").toLowerCase();
+    var valid = pills.map(function (p) { return p.getAttribute("data-gal"); });
+    if (valid.indexOf(initial) === -1) initial = "all";
+
+    if (initial === "all") {
+      updateVisibleList();
+      if (bannerEl) bannerEl.classList.remove("show");
+    } else {
+      setFilter(initial, false);
+      setTimeout(function () {
+        var grid = document.getElementById("gal-grid");
+        if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    }
+  })();
+
+  /* ---- LIGHTBOX ---- */
+  function openLightbox(card) {
+    var img = card.querySelector("img");
+    if (!img || !lightbox) return;
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt || "";
+    lightboxCap.textContent = card.getAttribute("data-caption") || img.alt || "";
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+    currentIndex = visibleList.indexOf(card);
+  }
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function showAt(index) {
+    if (!visibleList.length) return;
+    if (index < 0) index = visibleList.length - 1;
+    if (index >= visibleList.length) index = 0;
+    currentIndex = index;
+    var card = visibleList[index];
+    var img = card.querySelector("img");
+    if (!img) return;
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt || "";
+    lightboxCap.textContent = card.getAttribute("data-caption") || img.alt || "";
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () { openLightbox(card); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(card);
+      }
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) lightbox.addEventListener("click", function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+  if (lightboxPrev) lightboxPrev.addEventListener("click", function () { showAt(currentIndex - 1); });
+  if (lightboxNext) lightboxNext.addEventListener("click", function () { showAt(currentIndex + 1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!lightbox || !lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft")  showAt(currentIndex - 1);
+    if (e.key === "ArrowRight") showAt(currentIndex + 1);
+  });
+
+  updateVisibleList();
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Mobile hamburger */
+  var mobile = document.getElementById("mobile-toggle");
+  var nav    = document.getElementById("main-nav");
+  if (mobile && nav) {
+    mobile.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      mobile.setAttribute("aria-expanded", String(open));
+    });
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("open");
+        mobile.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* Category dropdown */
+  function initCategoryDropdown() {
+    var menu     = document.querySelector(".category-menu");
+    var trigger  = document.getElementById("category-trigger");
+    var dropdown = document.getElementById("category-dropdown");
+    var topLink  = document.getElementById("categories-top-link");
+    if (!menu || !trigger || !dropdown) return;
+
+    function open() {
+      dropdown.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+    }
+    function close() {
+      dropdown.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+    }
+
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      dropdown.hidden ? open() : close();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (dropdown.hidden) return;
+      if (!menu.contains(e.target)) close();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !dropdown.hidden) { close(); trigger.focus(); }
+    });
+
+    Array.prototype.forEach.call(dropdown.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", function () { close(); });
+    });
+
+    menu.addEventListener("focusout", function (e) {
+      if (dropdown.hidden) return;
+      var next = e.relatedTarget;
+      if (!next || !menu.contains(next)) close();
+    });
+
+    /* Auto-highlight based on current path + URL filter */
+    var currentPath = window.location.pathname.split("/").pop() || "index.html";
+    var params      = new URLSearchParams(window.location.search);
+    var activeFilter= (params.get("filter") || "").toLowerCase();
+
+    var isCategoryPage =
+      currentPath === "categories.html" ||
+      /^category-.*\.html$/.test(currentPath);
+
+    if (topLink) {
+      if (isCategoryPage) {
+        topLink.classList.add("active");
+        topLink.setAttribute("aria-current", "page");
+      } else {
+        topLink.classList.remove("active");
+        topLink.removeAttribute("aria-current");
+      }
+    }
+
+    Array.prototype.forEach.call(dropdown.querySelectorAll("a"), function (a) {
+      var dataCat = a.getAttribute("data-category");
+      var isActive = false;
+
+      if (dataCat) {
+        var expectedPage = (dataCat === "all")
+          ? "categories.html"
+          : ("category-" + dataCat + ".html");
+        isActive = (expectedPage === currentPath);
+
+        /* Also highlight when on gallery.html with matching filter */
+        if (!isActive && currentPath === "gallery.html" && activeFilter) {
+          isActive = (dataCat === activeFilter);
+        }
+      }
+
+      a.classList.toggle("active", isActive);
+    });
+  }
+  initCategoryDropdown();
+
+  /* Back to top */
+  var backTop = document.getElementById("back-top");
+  if (backTop) backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* Header search → shop.html?q=… */
+  var searchForm = document.getElementById("header-search-form");
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = document.getElementById("header-search");
+      var q = input ? input.value.trim() : "";
+      window.location.href = "shop.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+    });
+  }
+
+  /* Render Lucide icons */
+  if (window.lucide) window.lucide.createIcons();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bri-Tiles | Contact Us</title>
+  <meta name="description" content="Contact Bri-Tiles — send an enquiry about tile finishes, delivery planning, or installation guidance.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (for utility classes used in markup) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root{--orange:#d95722;--deep:#302b25;--muted:#675f57;--line:#e8e2da;--sand:#f7f5f1}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;width:100%;font-family:"EB Garamond",serif;color:var(--deep);background:var(--sand)}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    [hidden]{display:none!important}
+    :focus-visible{outline:3px solid #b44013!important;outline-offset:3px}
+
+    .wrap{width:100%;max-width:1320px;margin:auto;padding-inline:clamp(16px,3vw,40px)}
+    .serif{letter-spacing:-.035em}
+    .muted{color:var(--muted)}
+    .eyebrow{color:#a43e16;text-transform:uppercase;letter-spacing:.16em;font-size:.83rem;font-weight:800;margin:0}
+    .page-title{font-size:clamp(2.3rem,4.5vw,4rem);line-height:1.06;font-weight:600;letter-spacing:-.035em;margin:0}
+    .section-title{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;font-weight:600;letter-spacing:-.035em;margin:0}
+
+    .view{padding-block:42px 85px;min-height:480px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(18px,3vw,30px)}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:800;text-align:center;transition:transform .2s,background .2s;text-decoration:none;font-size:16px}
+    .action:hover{background:#a83e15;transform:translateY(-2px)}
+    .outline{background:#fff;color:var(--deep);border:1px solid var(--line)}
+    .outline:hover{background:#f3eee8}
+    .field{width:100%;min-height:45px;background:#fff;border:1px solid #958d85;border-radius:9px;padding:10px 13px;transition:border-color .2s,box-shadow .2s}
+    .field:focus{border-color:var(--orange);box-shadow:0 0 0 3px #d9572233;outline:none}
+    .field.invalid{border-color:#b44013;background:#fff8f5}
+    .label{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+    .error-text{color:#b44013;font-size:14px;margin-top:4px;min-height:1.2em}
+
+    /* HEADER */
+    .header{position:sticky;top:0;z-index:40;background:#fffdfa;box-shadow:0 1px 0 var(--line)}
+    .header-main{display:flex;align-items:center;gap:20px;padding-block:13px}
+    .header-search{display:flex;flex:0 1 520px;max-width:650px;margin-left:auto;border:2px solid var(--orange);border-radius:11px;overflow:hidden;background:#fff}
+    .header-search input{min-width:0;flex:1;border:0;padding:10px 13px;outline:none;background:transparent}
+    .header-search button{background:var(--orange);color:#fff;padding:0 17px;font-weight:800;border:0}
+    .nav-strip{border-top:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,28px);min-height:46px;font-weight:700}
+    .nav-link,.category-trigger{background:none;border:0;padding:8px 0;white-space:nowrap;color:var(--deep);text-decoration:none;font-weight:700;font-size:16px}
+    .nav-link:hover,.category-trigger:hover,.nav-link.active,.category-trigger.active{color:var(--orange)}
+    .nav-link.active,.category-trigger.active{text-decoration:underline;text-underline-offset:6px}
+    .category-menu{position:relative}
+    .category-dropdown{position:absolute;top:100%;left:-15px;min-width:205px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 35px #302b2525;z-index:50}
+    .category-dropdown a{display:block;padding:9px 12px;border-radius:7px;color:var(--deep);text-decoration:none}
+    .category-dropdown a:hover,.category-dropdown a.active{background:var(--sand);color:var(--orange)}
+    .mobile-toggle{display:none;border:1px solid var(--line);padding:7px 11px;border-radius:9px;font-weight:700;background:#fff}
+    .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:var(--orange);color:#fff;font-size:12px}
+
+    /* FOOTER */
+    .footer{position:relative;background:var(--deep);color:#f8f5f1;padding:48px 0 78px}
+    .footer a{color:#f8f5f1;text-decoration:none}
+    .footer a:hover{text-decoration:underline}
+    .footer #back-top{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:none;border:0;color:#f8f5f1;cursor:pointer}
+
+    .toast{position:fixed;bottom:20px;right:20px;z-index:90;max-width:min(390px,calc(100% - 40px));padding:13px 18px;border-radius:10px;background:var(--deep);color:#fff}
+    .map-placeholder{min-height:220px;display:grid;place-items:center;text-align:center;border:1px dashed #b8a18e;border-radius:15px;background:repeating-linear-gradient(45deg,#f0ebe4,#f0ebe4 12px,#f7f5f1 12px,#f7f5f1 24px);padding:20px}
+
+    /* CONTACT PAGE SPECIFIC */
+    .info-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+    .info-row:last-child{border-bottom:0}
+    .info-icon{flex:0 0 40px;height:40px;border-radius:10px;background:#fbe9df;color:#b44013;display:grid;place-items:center}
+    .info-row strong{display:block;font-weight:800;font-size:1rem;margin-bottom:2px}
+    .info-row p{margin:0;color:var(--muted);line-height:1.5}
+    .info-row a{color:var(--muted);text-decoration:none}
+    .info-row a:hover{color:var(--orange);text-decoration:underline}
+    .social-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+    .social-row a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:100px;background:#fff;color:var(--deep);text-decoration:none;font-weight:700;font-size:14px;transition:background .2s,border-color .2s}
+    .social-row a:hover{background:var(--sand);border-color:#cbb9a4}
+
+    .form-status{padding:12px 16px;border-radius:10px;font-weight:700;margin-bottom:16px;display:none}
+    .form-status.success{background:#e6f4ea;color:#1f6b3a;display:block;border:1px solid #bfe1ca}
+    .form-status.error{background:#fdecea;color:#842e1c;display:block;border:1px solid #f3c1b8}
+
+    .contact-photo{width:100%;height:260px;object-fit:cover;border-radius:16px;display:block;background:#e9e3da}
+
+    /* Quick contact strip */
+    .quick-links{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;
+    }
+    @media(max-width:640px){.quick-links{grid-template-columns:1fr}}
+    .quick-links a{
+      display:flex;align-items:center;gap:12px;
+      background:#fff;border:1px solid var(--line);border-radius:14px;
+      padding:16px 18px;text-decoration:none;color:inherit;
+      transition:transform .2s,border-color .2s,box-shadow .2s;
+    }
+    .quick-links a:hover{transform:translateY(-2px);border-color:#cbb9a4;box-shadow:0 10px 24px #302b2510}
+    .quick-links .ql-icon{
+      flex:0 0 40px;height:40px;border-radius:10px;background:#fbe9df;color:#b44013;
+      display:grid;place-items:center;
+    }
+    .quick-links strong{display:block;font-weight:800;font-size:1rem}
+    .quick-links span{color:var(--muted);font-size:14px}
+
+    /* RESPONSIVE */
+    @media(max-width:800px){
+      .header-main{flex-wrap:wrap;gap:10px}
+      .header-search{order:3;max-width:none;flex-basis:100%;margin-left:0}
+      .mobile-toggle{display:block}
+      .nav-strip{display:none}
+      .nav-strip.open{display:block}
+      .nav-inner{align-items:stretch;flex-direction:column;gap:0;padding-block:8px}
+      .nav-link,.category-trigger{text-align:left;width:100%;padding:10px}
+      .category-dropdown{position:static;box-shadow:none;margin:0 0 8px 12px}
+      .contact-photo{height:220px}
+    }
+    @media(max-width:540px){
+      .desktop-label{display:none}
+      .contact-photo{height:200px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+
+<body>
+
+
+  <header class="header">
+    <div class="wrap header-main">
+      <!-- LOGO → index.html -->
+      <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="Bri-Tiles home">
+        <span aria-hidden="true" class="grid grid-cols-2 gap-0.5" style="transform:rotate(-12deg);width:28px;height:28px;">
+          <span style="background:#d95722"></span><span style="background:#edb17b"></span>
+          <span style="background:#b2a58f"></span><span style="background:#302b25"></span>
+        </span>
+        <span class="serif" style="font-size:44px;font-family:Garamond;color:#302b25;font-weight:600;">Bri-Tiles</span>
+      </a>
+
+      <form id="header-search-form" class="header-search" role="search">
+        <label for="header-search" class="sr-only">Search tiles</label>
+        <input id="header-search" type="search" placeholder="Search tiles, finishes, spaces…" aria-label="Search tiles">
+        <button type="submit">Search</button>
+      </form>
+
+      <!-- BAG → cart.html -->
+      <a href="cart.html"
+       class="ml-auto font-bold whitespace-nowrap"
+       aria-label="View cart"
+       style="color:inherit;text-decoration:none;"
+       onclick="alert('Cart is coming soon!'); return false;">
+       ▣ <span class="desktop-label">Bag</span>
+        <span id="cart-count" class="count" hidden></span>
+      </a>
+
+      <button id="mobile-toggle" class="mobile-toggle" type="button"
+              aria-controls="main-nav" aria-expanded="false"
+              aria-label="Open navigation menu">☰</button>
+    </div>
+
+    <nav id="main-nav" class="nav-strip" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <!-- HOME -->
+        <a class="nav-link" href="index.html">Home</a>
+        <!-- ABOUT US -->
+        <a class="nav-link" href="about.html">About Us</a>
+        <!-- CONTACT (this page) -->
+        <a class="nav-link active" href="contact.html" aria-current="page">Contact</a>
+        <!-- FAQ -->
+        <a class="nav-link" href="faq.html">FAQ</a>
+
+        <!-- CATEGORIES DROPDOWN -->
+        <div class="category-menu">
+          <button id="category-trigger" class="category-trigger" type="button"
+                  aria-expanded="false" aria-controls="category-dropdown">Categories ⌄</button>
+          <div id="category-dropdown" class="category-dropdown" hidden>
+            <a href="category-bathroom.html">Bathroom</a>
+            <a href="category-living.html">Living Room</a>
+            <a href="category-kitchen.html">Kitchen</a>
+            <a href="category-offices.html">Offices</a>
+            <a href="category-commercial.html">Commercial Houses</a>
+          </div>
+        </div>
+
+        <!-- GALLERY -->
+        <a class="nav-link" href="gallery.html">Gallery</a>
+        <!-- SHOP -->
+        <a class="nav-link" href="shop.html">Shop</a>
+      </div>
+    </nav>
+  </header>
+
+
+  <main id="main-content">
+    <section class="view wrap">
+
+      <p class="eyebrow" style="margin-bottom:8px;">Get in touch</p>
+      <h1 class="page-title" style="margin-bottom:12px;">Let's talk tiles.</h1>
+      <p class="muted" style="margin-bottom:28px;max-width:44rem;">
+        Send us a message about a tile finish, a delivery question, or a project idea.
+        This contact form is a front-end demonstration — it validates your input and shows
+        a success message, but does not send an email (see notes below the form).
+      </p>
+
+      <!-- QUICK LINKS to other pages -->
+      <div class="quick-links">
+        <a href="shop.html">
+          <span class="ql-icon" aria-hidden="true"><i data-lucide="layout-grid"></i></span>
+          <span>
+            <strong>Browse the catalogue</strong>
+            <span>See all tile finishes</span>
+          </span>
+        </a>
+        <a href="faq.html">
+          <span class="ql-icon" aria-hidden="true"><i data-lucide="help-circle"></i></span>
+          <span>
+            <strong>Read the FAQ</strong>
+            <span>Common tile questions</span>
+          </span>
+        </a>
+        <a href="gallery.html">
+          <span class="ql-icon" aria-hidden="true"><i data-lucide="image"></i></span>
+          <span>
+            <strong>Inspiration gallery</strong>
+            <span>Rooms &amp; tile details</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-7">
+
+        <!-- ==================== LEFT COLUMN ==================== -->
+        <div>
+          <img class="contact-photo"
+               src="Tiles/kitchen111.webp"
+               alt="Marble and ceramic tile samples with greenery" loading="lazy">
+
+          <div class="panel" style="margin-top:20px;">
+            <h2 class="section-title" style="margin-bottom:12px;font-size:1.4rem;">Contact details</h2>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true"><i data-lucide="map-pin"></i></span>
+              <div>
+                <strong>Showroom</strong>
+                <p>Plot 12, Hoima Road<br>Kampala, Uganda</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true"><i data-lucide="mail"></i></span>
+              <div>
+                <strong>Email</strong>
+                <p><a href="mailto:hello@bri-tiles.example">hello@bri-tiles.com</a></p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true"><i data-lucide="phone"></i></span>
+              <div>
+                <strong>Phone</strong>
+                <p><a href="tel:+256700000000">+256 700 000 000</a></p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true"><i data-lucide="clock"></i></span>
+              <div>
+                <strong>Business hours</strong>
+                <p>Mon–Fri · 8:00–17:00<br>Sat · 10:00–16:00<br>Sun · Closed</p> 
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:20px;">
+            <h2 class="section-title" style="margin-bottom:8px;font-size:1.4rem;">Follow Bri-Tiles</h2>
+            <p class="muted" style="margin-bottom:12px;">Tag us in your finished projects — we love seeing what you build.</p>
+            <div class="social-row">
+              <a href="https://example.com/tiktok" target="_blank" rel="noopener"><i data-lucide="music-2"></i>TikTok</a>
+              <a href="https://example.com/youtube" target="_blank" rel="noopener"><i data-lucide="youtube"></i>YouTube</a>
+              <a href="https://example.com/facebook" target="_blank" rel="noopener"><i data-lucide="facebook"></i>Facebook</a>
+              <a href="https://example.com/instagram" target="_blank" rel="noopener"><i data-lucide="instagram"></i>Instagram</a>
+            </div>
+          </div>
+
+          <div class="map-placeholder" style="margin-top:20px;" role="img" aria-label="Showroom location placeholder">
+            <div>
+              <strong>Location / map placeholder</strong>
+              <p class="muted" style="margin-top:6px;">Replace with a real Google Maps embed or a static map image before publishing.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== RIGHT COLUMN: FORM ==================== -->
+        <form id="contact-form" class="panel" novalidate style="align-self:flex-start;">
+          <h2 class="section-title" style="margin-bottom:20px;font-size:1.4rem;">Send an enquiry</h2>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+          <!-- NAME -->
+          <div style="margin-bottom:14px;">
+            <label class="label" for="contact-name">Full name <span aria-hidden="true">*</span></label>
+            <input id="contact-name" name="name" class="field" type="text"
+                   required maxlength="80" autocomplete="name"
+                   aria-describedby="err-name">
+            <p class="error-text" id="err-name" aria-live="polite"></p>
+          </div>
+
+          <!-- EMAIL -->
+          <div style="margin-bottom:14px;">
+            <label class="label" for="contact-email">Email address <span aria-hidden="true">*</span></label>
+            <input id="contact-email" name="email" class="field" type="email"
+                   required autocomplete="email"
+                   aria-describedby="err-email">
+            <p class="error-text" id="err-email" aria-live="polite"></p>
+          </div>
+
+          <!-- SUBJECT -->
+          <div style="margin-bottom:14px;">
+            <label class="label" for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+            <select id="contact-subject" name="subject" class="field" required aria-describedby="err-subject">
+              <option value="">Choose a topic…</option>
+              <option value="general">General enquiry</option>
+              <option value="product">Product / finish question</option>
+              <option value="delivery">Delivery &amp; logistics</option>
+              <option value="installation">Installation guidance</option>
+              <option value="partnership">Supplier / partnership</option>
+            </select>
+            <p class="error-text" id="err-subject" aria-live="polite"></p>
+          </div>
+
+          <!-- MESSAGE -->
+          <div style="margin-bottom:8px;">
+            <label class="label" for="contact-message">Your message <span aria-hidden="true">*</span></label>
+            <textarea id="contact-message" name="message" class="field"
+                      required minlength="10" maxlength="650"
+                      style="min-height:150px;resize:vertical;"
+                      aria-describedby="err-message msg-count"></textarea>
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <p class="error-text" id="err-message" aria-live="polite"></p>
+              <p class="muted" id="msg-count" style="font-size:13px;margin-top:4px;">0 / 650</p>
+            </div>
+          </div>
+
+          <!-- CONSENT -->
+          <div style="margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;">
+            <input id="contact-consent" name="consent" type="checkbox" required style="margin-top:6px;">
+            <label for="contact-consent" style="font-size:15px;">
+              I understand this is a demonstration form and no email will be sent. <span aria-hidden="true">*</span>
+            </label>
+          </div>
+          <p class="error-text" id="err-consent" aria-live="polite" style="margin-bottom:12px;"></p>
+
+          <button type="submit" class="action" id="contact-submit">Send enquiry</button>
+
+          <p class="muted" style="margin-top:16px;font-size:14px;line-height:1.6;">
+            <strong>Note for demonstration:</strong> this form validates your input on the client
+            side and shows a confirmation message. No backend or email service is connected. To make
+            it send real messages, you could connect it to services such as
+            <em>Formspree</em>, <em>Web3Forms</em>, <em>EmailJS</em>, or your own server endpoint.
+          </p>
+        </form>
+
+      </div>
+
+      <!-- BACK LINK TO SHOP -->
+      <div style="margin-top:40px;">
+        <a href="shop.html" class="action outline">← Continue browsing tiles</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap grid md:grid-cols-3 gap-8">
+      <div>
+        <p class="serif" style="font-size:28px;color:#f8f5f1;font-weight:600;">Bri-Tiles</p>
+        <p class="text-[#d5cbc0] mt-3">Thoughtful tiles for lived-in spaces. An illustrative storefront.</p>
+        <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+      </div>
+
+      <nav aria-label="Footer links" class="flex flex-wrap content-start gap-x-5 gap-y-3">
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Bag</a>
+      </nav>
+
+      <div>
+        <p class="font-bold mb-3" style="color:#f8f5f1;">Follow Bri-Tiles</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2">
+
+          <a href="https="#" onclick="alert('Tiktok is coming soon!'); return false;"
+             class="inline-flex items-center gap-1 underline"><i data-lucide="music-2"></i><span>TikTok</span></a>
+          <a href="https="#" onclick="alert('YouTube is coming soon!'); return false;"
+             class="inline-flex items-center gap-1 underline"><i data-lucide="youtube"></i><span>YouTube</span></a>
+          <a href="https="#" onclick="alert('Facebook is coming soon!'); return false;"
+             class="inline-flex items-center gap-1 underline"><i data-lucide="facebook"></i><span>Facebook</span></a>
+
+        </div>
+        <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+        <button id="back-top" type="button" class="underline mt-4 block mx-auto">Back to top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const $ = s => document.querySelector(s);
+
+    /* ---------- MOBILE NAV ---------- */
+    const mobile = $("#mobile-toggle");
+    const nav    = $("#main-nav");
+    if (mobile && nav) {
+      mobile.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        mobile.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    /* ---------- CATEGORIES DROPDOWN ---------- */
+    const trigger  = $("#category-trigger");
+    const dropdown = $("#category-dropdown");
+    if (trigger && dropdown) {
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = dropdown.hidden;
+        dropdown.hidden = !open;
+        trigger.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".category-menu")) {
+          dropdown.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          dropdown.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    /* ---------- BACK TO TOP ---------- */
+    const top = $("#back-top");
+    if (top) {
+      top.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    /* ---------- HEADER SEARCH → shop.html ---------- */
+    const form = $("#header-search-form");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = $("#header-search").value.trim();
+        location.href = "shop.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+      });
+    }
+
+    
+    const contactForm   = $("#contact-form");
+    const statusEl      = $("#form-status");
+    const nameInput     = $("#contact-name");
+    const emailInput    = $("#contact-email");
+    const subjectInput  = $("#contact-subject");
+    const messageInput  = $("#contact-message");
+    const consentInput  = $("#contact-consent");
+    const msgCount      = $("#msg-count");
+    const submitBtn     = $("#contact-submit");
+
+    if (!contactForm) return;
+
+    if (messageInput && msgCount) {
+      const update = () => { msgCount.textContent = messageInput.value.length + " / 650"; };
+      messageInput.addEventListener("input", update);
+      update();
+    }
+
+    function setError(input, errId, message) {
+      const errEl = document.getElementById(errId);
+      if (errEl) errEl.textContent = message || "";
+      if (input) {
+        input.classList.toggle("invalid", Boolean(message));
+        input.setAttribute("aria-invalid", message ? "true" : "false");
+      }
+    }
+
+    function clearAllErrors() {
+      setError(nameInput,    "err-name",    "");
+      setError(emailInput,   "err-email",   "");
+      setError(subjectInput, "err-subject", "");
+      setError(messageInput, "err-message", "");
+      setError(consentInput, "err-consent", "");
+      statusEl.className = "form-status";
+      statusEl.textContent = "";
+    }
+
+    function showStatus(kind, message) {
+      statusEl.className = "form-status " + kind;
+      statusEl.textContent = message;
+      statusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function isEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    }
+
+    function validate() {
+      let valid = true;
+      clearAllErrors();
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const subject = subjectInput.value;
+      const message = messageInput.value.trim();
+      const consent = consentInput.checked;
+
+      if (name.length < 2) {
+        setError(nameInput, "err-name", "Please enter your full name (at least 2 characters).");
+        valid = false;
+      }
+
+      if (!email) {
+        setError(emailInput, "err-email", "Please enter your email address.");
+        valid = false;
+      } else if (!isEmail(email)) {
+        setError(emailInput, "err-email", "That doesn't look like a valid email address.");
+        valid = false;
+      }
+
+      if (!subject) {
+        setError(subjectInput, "err-subject", "Please choose a subject.");
+        valid = false;
+      }
+
+      if (message.length < 10) {
+        setError(messageInput, "err-message", "Please write at least 10 characters.");
+        valid = false;
+      } else if (message.length > 650) {
+        setError(messageInput, "err-message", "Please keep your message under 650 characters.");
+        valid = false;
+      }
+
+      if (!consent) {
+        setError(consentInput, "err-consent", "Please confirm you understand this is a demonstration form.");
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    [nameInput, emailInput, subjectInput, messageInput, consentInput].forEach(el => {
+      if (!el) return;
+      const evt = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evt, () => {
+        el.classList.remove("invalid");
+        el.setAttribute("aria-invalid", "false");
+        const map = {
+          "contact-name":    "err-name",
+          "contact-email":   "err-email",
+          "contact-subject": "err-subject",
+          "contact-message": "err-message",
+          "contact-consent": "err-consent"
+        };
+        const errEl = document.getElementById(map[el.id]);
+        if (errEl) errEl.textContent = "";
+      });
+    });
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!validate()) {
+        showStatus("error", "Please correct the highlighted fields and try again.");
+        const firstInvalid = contactForm.querySelector(".field.invalid, input[aria-invalid='true']");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send enquiry";
+
+        const name = nameInput.value.trim();
+        showStatus(
+          "success",
+          "Thank you, " + name + ". Your enquiry has been received on this page. " +
+          "(Reminder: this is a front-end demonstration — no email was actually sent.)"
+        );
+
+        contactForm.reset();
+        if (msgCount) msgCount.textContent = "0 / 650";
+      }, 700);
+    });
+
+    if (window.lucide) window.lucide.createIcons();
+  })();
+  </script>
+
+</body>
+</html>

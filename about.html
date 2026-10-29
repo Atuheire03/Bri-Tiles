@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bri-Tiles | About Us</title>
+  <meta name="description" content="Learn about Bri-Tiles — our mission, vision, values, history and the people behind our tile collections.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (for utility classes used in markup) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root{--orange:#d95722;--deep:#302b25;--muted:#675f57;--line:#e8e2da;--sand:#f7f5f1}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;width:100%;font-family:"EB Garamond",serif;color:var(--deep);background:var(--sand)}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    [hidden]{display:none!important}
+    :focus-visible{outline:3px solid #b44013!important;outline-offset:3px}
+
+    .wrap{width:100%;max-width:1320px;margin:auto;padding-inline:clamp(16px,3vw,40px)}
+    .serif{letter-spacing:-.035em}
+    .muted{color:var(--muted)}
+    .eyebrow{color:#a43e16;text-transform:uppercase;letter-spacing:.16em;font-size:.83rem;font-weight:800;margin:0}
+    .page-title{font-size:clamp(2.3rem,4.5vw,4rem);line-height:1.06;font-weight:600;letter-spacing:-.035em;margin:0}
+    .section-title{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.12;font-weight:600;letter-spacing:-.035em;margin:0}
+
+    .view{padding-block:42px 85px;min-height:480px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(18px,3vw,30px)}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:800;text-align:center;transition:transform .2s,background .2s;text-decoration:none;font-size:16px}
+    .action:hover{background:#a83e15;transform:translateY(-2px)}
+    .outline{background:#fff;color:var(--deep);border:1px solid var(--line)}
+    .outline:hover{background:#f3eee8}
+    .pill{border:1px solid var(--line);border-radius:100px;background:#fff;padding:9px 16px;font-weight:700;white-space:nowrap}
+    .pill:hover,.pill.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+    .field{width:100%;min-height:45px;background:#fff;border:1px solid #958d85;border-radius:9px;padding:10px 13px}
+    .label{display:block;font-weight:700;margin-bottom:6px}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+    /* HEADER */
+    .header{position:sticky;top:0;z-index:40;background:#fffdfa;box-shadow:0 1px 0 var(--line)}
+    .header-main{display:flex;align-items:center;gap:20px;padding-block:13px}
+    .header-search{display:flex;flex:0 1 520px;max-width:650px;margin-left:auto;border:2px solid var(--orange);border-radius:11px;overflow:hidden;background:#fff}
+    .header-search input{min-width:0;flex:1;border:0;padding:10px 13px;outline:none;background:transparent}
+    .header-search button{background:var(--orange);color:#fff;padding:0 17px;font-weight:800;border:0}
+    .nav-strip{border-top:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,28px);min-height:46px;font-weight:700}
+    .nav-link,.category-trigger{background:none;border:0;padding:8px 0;white-space:nowrap;color:var(--deep);text-decoration:none;font-weight:700;font-size:16px}
+    .nav-link:hover,.category-trigger:hover,.nav-link.active,.category-trigger.active{color:var(--orange)}
+    .nav-link.active,.category-trigger.active{text-decoration:underline;text-underline-offset:6px}
+    .category-menu{position:relative}
+    .category-dropdown{position:absolute;top:100%;left:-15px;min-width:205px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 35px #302b2525;z-index:50}
+    .category-dropdown a{display:block;padding:9px 12px;border-radius:7px;color:var(--deep);text-decoration:none}
+    .category-dropdown a:hover,.category-dropdown a.active{background:var(--sand);color:var(--orange)}
+    .mobile-toggle{display:none;border:1px solid var(--line);padding:7px 11px;border-radius:9px;font-weight:700;background:#fff}
+    .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:var(--orange);color:#fff;font-size:12px}
+
+    /* FOOTER */
+    .footer{position:relative;background:var(--deep);color:#f8f5f1;padding:48px 0 78px}
+    .footer a{color:#f8f5f1;text-decoration:none}
+    .footer a:hover{text-decoration:underline}
+    .footer #back-top{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:none;border:0;color:#f8f5f1;cursor:pointer}
+
+    .toast{position:fixed;bottom:20px;right:20px;z-index:90;max-width:min(390px,calc(100% - 40px));padding:13px 18px;border-radius:10px;background:var(--deep);color:#fff}
+
+    /* ABOUT PAGE SPECIFIC */
+    .about-photo{width:100%;height:320px;object-fit:cover;border-radius:16px;display:block;background:#e9e3da}
+    .team-card{overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#fff;transition:transform .2s,box-shadow .2s}
+    .team-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #302b2514}
+    .team-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e9e3da}
+    .timeline{position:relative;padding-left:28px;border-left:2px solid var(--line)}
+    .timeline-item{position:relative;padding-bottom:28px}
+    .timeline-item:last-child{padding-bottom:0}
+    .timeline-item::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--orange);border:3px solid #fffdfa}
+    .timeline-item h3{margin:0 0 4px;font-size:1.1rem;font-weight:800}
+    .timeline-item p{margin:0;color:var(--muted);line-height:1.6}
+    .stat-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+    .stat-box .num{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;color:var(--orange);line-height:1}
+    .stat-box .lbl{color:var(--muted);margin-top:8px;font-weight:600}
+
+    @media(max-width:1100px){.nav-inner{gap:13px}}
+    @media(max-width:800px){
+      .header-main{flex-wrap:wrap;gap:10px}
+      .header-search{order:3;max-width:none;flex-basis:100%;margin-left:0}
+      .mobile-toggle{display:block}
+      .nav-strip{display:none}
+      .nav-strip.open{display:block}
+      .nav-inner{align-items:stretch;flex-direction:column;gap:0;padding-block:8px}
+      .nav-link,.category-trigger{text-align:left;width:100%;padding:10px}
+      .category-dropdown{position:static;box-shadow:none;margin:0 0 8px 12px}
+      .about-photo{height:260px}
+    }
+    @media(max-width:540px){
+      .about-photo{height:220px}
+      .desktop-label{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="wrap header-main">
+      <!-- LOGO → index.html -->
+      <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="Bri-Tiles home">
+        <span aria-hidden="true" class="grid grid-cols-2 gap-0.5" style="transform:rotate(-12deg);width:28px;height:28px;">
+          <span style="background:#d95722"></span><span style="background:#edb17b"></span>
+          <span style="background:#b2a58f"></span><span style="background:#302b25"></span>
+        </span>
+        <span class="serif" style="font-size:44px;font-family:Garamond;color:#302b25;font-weight:600;">Bri-Tiles</span>
+      </a>
+
+      <form id="header-search-form" class="header-search" role="search">
+        <label for="header-search" class="sr-only">Search tiles</label>
+        <input id="header-search" type="search" placeholder="Search tiles, finishes, spaces…" aria-label="Search tiles">
+        <button type="submit">Search</button>
+      </form>
+
+      <!-- BAG → cart.html -->
+      <a href="cart.html"
+       class="ml-auto font-bold whitespace-nowrap"
+       aria-label="View cart"
+       style="color:inherit;text-decoration:none;"
+       onclick="alert('Cart is coming soon!'); return false;">
+       ▣ <span class="desktop-label">Bag</span>
+        <span id="cart-count" class="count" hidden></span>
+      </a>
+
+      <button id="mobile-toggle" class="mobile-toggle" type="button"
+              aria-controls="main-nav" aria-expanded="false"
+              aria-label="Open navigation menu">☰</button>
+    </div>
+
+    <nav id="main-nav" class="nav-strip" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <!-- HOME -->
+        <a class="nav-link" href="index.html">Home</a>
+        <!-- ABOUT US (this page) -->
+        <a class="nav-link active" href="about.html" aria-current="page">About Us</a>
+        <!-- CONTACT -->
+        <a class="nav-link" href="contact.html">Contact</a>
+        <!-- FAQ -->
+        <a class="nav-link" href="faq.html">FAQ</a>
+
+        <!-- CATEGORIES DROPDOWN -->
+        <div class="category-menu">
+          <button id="category-trigger" class="category-trigger" type="button"
+                  aria-expanded="false" aria-controls="category-dropdown">Categories ⌄</button>
+          <div id="category-dropdown" class="category-dropdown" hidden>
+            <a href="category-bathroom.html">Bathroom</a>
+            <a href="category-living.html">Living Room</a>
+            <a href="category-kitchen.html">Kitchen</a>
+            <a href="category-offices.html">Offices</a>
+            <a href="category-commercial.html">Commercial Houses</a>
+          </div>
+        </div>
+
+        <!-- GALLERY -->
+        <a class="nav-link" href="gallery.html">Gallery</a>
+        <!-- SHOP -->
+        <a class="nav-link" href="shop.html">Shop</a>
+      </div>
+    </nav>
+  </header>
+
+  
+  <main id="main-content">
+    <section class="view wrap">
+
+      <p class="eyebrow" style="margin-bottom:8px;">About Bri-Tiles</p>
+      <h1 class="page-title" style="margin-bottom:28px;">Good design, built to last.</h1>
+
+      <!-- INTRO + IMAGE -->
+      <div class="grid md:grid-cols-2 gap-8 items-center" style="margin-bottom:56px;">
+        <img class="about-photo"
+             src="Tiles/officcee.jpg"
+             alt="Artisan shaping clay tiles on a worktable" loading="lazy">
+        <div>
+          <h2 class="section-title" style="margin-bottom:16px;">Thoughtful from the start.</h2>
+          <p class="muted" style="line-height:1.7;margin-bottom:16px;">
+            Bri-Tiles is an illustrative destination for exploring considered surfaces. Our story
+            begins with a simple idea: the right tile can change how a space feels every day.
+            Compare finishes, find inspiration, and build a palette that feels right for real life.
+          </p>
+          <p class="muted" style="line-height:1.7;">
+            From quiet bathrooms to busy commercial interiors, we curate tiles that balance beauty
+            with the practical demands of daily use — textures that are easy to clean, colours that
+            age gracefully, and formats that suit real rooms.
+          </p>
+          <!-- SHOP LINK -->
+          <a href="shop.html" class="action" style="margin-top:24px;">Explore tiles ↗</a>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" style="margin-bottom:56px;">
+        <div class="stat-box"><div class="num">200+</div><div class="lbl">Tile finishes</div></div>
+        <div class="stat-box"><div class="num">5</div><div class="lbl">Room categories</div></div>
+        <div class="stat-box"><div class="num">15</div><div class="lbl">Supplier partners</div></div>
+        <div class="stat-box"><div class="num">1,200+</div><div class="lbl">Happy clients</div></div>
+      </div>
+
+      <!-- MISSION / VISION / VALUES -->
+      <div class="grid md:grid-cols-3 gap-5" style="margin-bottom:56px;">
+        <div class="panel">
+          <p class="eyebrow">Our mission</p>
+          <h2 class="section-title" style="margin:8px 0 12px;font-size:1.4rem;">Make good design accessible.</h2>
+          <p class="muted" style="line-height:1.65;">
+            To help homeowners, designers and builders find the right tile for every room — with
+            clear information, honest pricing, and finishes that last beyond the trend cycle.
+          </p>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Our vision</p>
+          <h2 class="section-title" style="margin:8px 0 12px;font-size:1.4rem;">A home for every finish.</h2>
+          <p class="muted" style="line-height:1.65;">
+            To become East Africa's most trusted tile destination — where every project, big or
+            small, begins with confidence and ends with a space worth living in.
+          </p>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Our values</p>
+          <h2 class="section-title" style="margin:8px 0 12px;font-size:1.4rem;">Useful, enduring, honest.</h2>
+          <p class="muted" style="line-height:1.65;">
+            Useful detail. Enduring style. Choices suited to the space — not just the trend. We
+            believe clear information helps people make better decisions for their homes.
+          </p>
+        </div>
+      </div>
+
+      <!-- OUR STORY / TIMELINE -->
+      <div class="grid md:grid-cols-2 gap-8 items-start" style="margin-bottom:56px;">
+        <div>
+          <p class="eyebrow" style="margin-bottom:8px;">Our story</p>
+          <h2 class="section-title" style="margin-bottom:16px;">A short history.</h2>
+          <p class="muted" style="line-height:1.7;margin-bottom:16px;">
+            Bri-Tiles began as a small tile showroom in Kampala, born from a frustration shared by
+            many homeowners: it was hard to compare finishes side by side and even harder to find
+            clear information about sizes, suitability and price.
+          </p>
+          <p class="muted" style="line-height:1.7;">
+            What started with a few hundred samples and a single catalogue has grown into a curated
+            online collection covering five room categories — bathroom, living room, kitchen,
+            offices, and commercial spaces.
+          </p>
+        </div>
+
+        <div class="timeline" aria-label="Company milestones">
+          <div class="timeline-item">
+            <h3>2018 · The first showroom</h3>
+            <p>Opened a small display space in Kampala with 60 finishes from local and imported suppliers.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>2020 · Going online</h3>
+            <p>Launched the first catalogue website so customers could browse finishes from home.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>2022 · Room-based collections</h3>
+            <p>Reorganised the range into five curated room collections, making it easier to shop by space.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>2024 · Design services</h3>
+            <p>Added consultation support for homeowners and small commercial projects.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Today · A growing community</h3>
+            <p>Serving 1,200+ clients and continuing to expand our finish catalogue every season.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEAM -->
+      <div style="margin-bottom:56px;">
+        <p class="eyebrow" style="margin-bottom:8px;">The people</p>
+        <h2 class="section-title" style="margin-bottom:24px;">Behind the collection.</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          <article class="team-card">
+            <img src="Tiles/6W8A9710.JPG"
+                 alt="Portrait of Brian K., founder" loading="lazy">
+            <div style="padding:16px;">
+              <h3 style="margin:0;font-size:1.1rem;font-weight:800;">Bright A.R</h3>
+              <p class="muted" style="margin:4px 0 0;font-size:.95rem;">Founder &amp; Curator</p>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <img src="Tiles/images (2).jpg"
+                 alt="Portrait of Aisha N., design lead" loading="lazy">
+            <div style="padding:16px;">
+              <h3 style="margin:0;font-size:1.1rem;font-weight:800;">Karungi Zey.</h3>
+              <p class="muted" style="margin:4px 0 0;font-size:.95rem;">Design Lead</p>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <img src="Tiles/2000084932.jpg"
+                 alt="Portrait of Daniel M., supplier relations" loading="lazy">
+            <div style="padding:16px;">
+              <h3 style="margin:0;font-size:1.1rem;font-weight:800;">Joan A.</h3>
+              <p class="muted" style="margin:4px 0 0;font-size:.95rem;">Supplier Relations</p>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <img src="Tiles/images (1).jpg"
+                 alt="Portrait of Grace T., customer care" loading="lazy">
+            <div style="padding:16px;">
+              <h3 style="margin:0;font-size:1.1rem;font-weight:800;">Grace T.</h3>
+              <p class="muted" style="margin:4px 0 0;font-size:.95rem;">Customer Care</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- GALLERY OF THE SPACE -->
+      <div class="grid md:grid-cols-2 gap-5" style="margin-bottom:56px;">
+        <img class="about-photo"
+             src="Tiles/FB_IMG_1792325273600.jpg"
+             alt="Professionals discussing samples in a modern showroom" loading="lazy">
+        <img class="about-photo"
+             src="Tiles/showroom11.webp"
+             alt="Warehouse with stocked shelves and boxes" loading="lazy">
+      </div>
+
+      <!-- CTA -->
+      <div class="flash" style="display:flex;justify-content:space-between;align-items:center;gap:18px;background:var(--deep);color:#fff;border-radius:18px;padding:25px 29px;flex-wrap:wrap;">
+        <div>
+          <p class="eyebrow" style="color:#ffb783;">Ready to start?</p>
+          <h2 class="section-title" style="color:#fff;margin-top:4px;font-size:1.6rem;">Find a finish for your next project.</h2>
+        </div>
+        <!-- SHOP LINK -->
+        <a href="shop.html" class="action">Browse the catalogue ↗</a>
+      </div>
+
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <div class="wrap grid md:grid-cols-3 gap-8">
+      <div>
+        <p class="serif" style="font-size:28px;color:#f8f5f1;font-weight:600;">Bri-Tiles</p>
+        <p class="text-[#d5cbc0] mt-3">Thoughtful tiles for lived-in spaces. An illustrative storefront.</p>
+        <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+      </div>
+
+      <nav aria-label="Footer links" class="flex flex-wrap content-start gap-x-5 gap-y-3">
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Bag</a>
+      </nav>
+
+      <div>
+        <p class="font-bold mb-3" style="color:#f8f5f1;">Follow Bri-Tiles</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2">
+          <a href="https="#" onclick="alert('Tiktok is coming soon!'); return false;"
+             class="inline-flex items-center gap-1 underline"><i data-lucide="music-2"></i><span>TikTok</span></a>
+          <a href="https="#" onclick="alert('YouTube is coming soon!'); return false;"
+             class="inline-flex items-center gap-1 underline"><i data-lucide="youtube"></i><span>YouTube</span></a>
+          <a href="https="#" onclick="alert('Facebook is coming soon!'); return false;"
+             class="inline-flex items-center gap-1 underline"><i data-lucide="facebook"></i><span>Facebook</span></a>
+        </div>
+        <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+        <button id="back-top" type="button" class="underline mt-4 block mx-auto">Back to top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const $ = s => document.querySelector(s);
+
+    /* ---------- MOBILE NAV ---------- */
+    const mobile = $("#mobile-toggle");
+    const nav    = $("#main-nav");
+    if (mobile && nav) {
+      mobile.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        mobile.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    /* ---------- CATEGORIES DROPDOWN ---------- */
+    const trigger  = $("#category-trigger");
+    const dropdown = $("#category-dropdown");
+    if (trigger && dropdown) {
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = dropdown.hidden;
+        dropdown.hidden = !open;
+        trigger.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".category-menu")) {
+          dropdown.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          dropdown.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    /* ---------- BACK TO TOP ---------- */
+    const top = $("#back-top");
+    if (top) {
+      top.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    /* ---------- HEADER SEARCH → shop.html ---------- */
+    const form = $("#header-search-form");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = $("#header-search").value.trim();
+        location.href = "shop.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+      });
+    }
+
+    /* ---------- LUCIDE ICONS ---------- */
+    if (window.lucide) window.lucide.createIcons();
+  })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bri-Tiles | Shop</title>
+  <meta name="description" content="Shop the Bri-Tiles catalogue — porcelain, ceramic, mosaics and stone-look tiles for bathrooms, kitchens, living rooms, offices and commercial spaces.">
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- ✅ ADDED: Lucide icon library so footer socials render -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root{--orange:#d95722;--deep:#302b25;--muted:#675f57;--line:#e8e2da;--sand:#f7f5f1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;width:100%;font-family:"EB Garamond",serif;color:var(--deep);background:var(--sand)}
+    button,input,textarea{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+    :focus-visible{outline:3px solid #b44013!important;outline-offset:3px}
+    .wrap{width:100%;max-width:1320px;margin:auto;padding-inline:clamp(16px,3vw,40px)}
+    .serif{letter-spacing:-.035em}.muted{color:var(--muted)}
+    .eyebrow{color:#a43e16;text-transform:uppercase;letter-spacing:.16em;font-size:.83rem;font-weight:800;margin:0}
+    .page-title{font-size:clamp(2.3rem,4.5vw,4rem);line-height:1.06;font-weight:600;letter-spacing:-.035em;margin:0}
+    .section-title{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;font-weight:600;margin:0}
+    .view{padding-block:42px 85px;min-height:480px}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:800;text-decoration:none;font-size:16px}
+    .action:hover{background:#a83e15}
+    .outline{background:#fff;color:var(--deep);border:1px solid var(--line)}
+    .outline:hover{background:#f3eee8}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+    .header{position:sticky;top:0;z-index:40;background:#fffdfa;box-shadow:0 1px 0 var(--line)}
+    .header-main{display:flex;align-items:center;gap:20px;padding-block:13px}
+    .header-search{display:flex;flex:0 1 520px;max-width:650px;margin-left:auto;border:2px solid var(--orange);border-radius:11px;overflow:hidden;background:#fff}
+    .header-search input{min-width:0;flex:1;border:0;padding:10px 13px;outline:none;background:transparent}
+    .header-search button{background:var(--orange);color:#fff;padding:0 17px;font-weight:800;border:0}
+    .nav-strip{border-top:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,28px);min-height:46px;font-weight:700}
+    .nav-link,.category-trigger{background:none;border:0;padding:8px 0;white-space:nowrap;color:var(--deep);text-decoration:none;font-weight:700;font-size:16px}
+    .nav-link:hover,.category-trigger:hover,.nav-link.active{color:var(--orange)}
+    .nav-link.active{text-decoration:underline;text-underline-offset:6px}
+    .category-menu{position:relative;display:inline-flex;align-items:center;gap:2px}
+    .category-trigger{padding:6px;font-size:14px;line-height:1}
+    .category-dropdown{position:absolute;top:100%;left:-15px;min-width:225px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 35px #302b2525;z-index:50}
+    .category-dropdown a{display:block;padding:9px 12px;border-radius:7px;color:var(--deep);text-decoration:none;font-weight:600}
+    .category-dropdown a:hover,.category-dropdown a.active{background:var(--sand);color:var(--orange)}
+    .category-dropdown .dd-divider{height:1px;background:var(--line);margin:6px 4px}
+    .mobile-toggle{display:none;border:1px solid var(--line);padding:7px 11px;border-radius:9px;font-weight:700;background:#fff}
+    .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:var(--orange);color:#fff;font-size:12px}
+    .footer{position:relative;background:var(--deep);color:#f8f5f1;padding:48px 0 78px}
+    .footer a{color:#f8f5f1;text-decoration:none}.footer a:hover{text-decoration:underline}
+    .footer #back-top{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:none;border:0;color:#f8f5f1;cursor:pointer}
+    /* (Kept for backward compat — markup now uses Lucide <i data-lucide>, not inline SVG) */
+    .footer .social-link{display:inline-flex;align-items:center;gap:6px;line-height:1}
+    .footer .social-link svg{width:16px;height:16px;display:block;flex:0 0 16px}
+
+    .breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:14px 0 0;margin:0;font-size:14px;color:var(--muted)}
+    .breadcrumb a{color:var(--orange);text-decoration:none;font-weight:700}
+    .quick-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+    .quick-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;background:#fff;border:1px solid var(--line);color:var(--deep);text-decoration:none;font-weight:700;font-size:14.5px}
+    .quick-links a:hover{background:var(--sand);color:var(--orange)}
+    .quick-links svg{width:16px;height:16px;display:block}
+
+    .shop-hero{background:#f4e6d6;border-radius:20px;padding:clamp(22px,4vw,44px);margin:24px 0 32px}
+    .shop-hero h1{margin-bottom:12px}
+    .shop-hero p{margin:0;color:#554d43;max-width:40rem;line-height:1.7;font-size:16px}
+
+    .shop-search-wrap{position:relative;margin-bottom:14px}
+    #shop-search{width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+    #shop-search:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px #d9572233}
+
+    .shop-toolbar{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .shop-filters{display:flex;flex-wrap:wrap;gap:10px}
+    .pill{border:1px solid var(--line);border-radius:100px;background:#fff;padding:9px 16px;font-weight:700;white-space:nowrap;font-size:15px;color:var(--deep);transition:background .2s,color .2s,border-color .2s}
+    .pill:hover{background:var(--sand)}
+    .pill.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+    .shop-price{display:flex;align-items:center;gap:10px}
+    .shop-price label{font-weight:700;color:var(--muted);font-size:14px}
+    .shop-price select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-weight:700;color:var(--deep);min-height:38px}
+
+    .shop-count{color:var(--muted);font-size:15px;margin:0 0 18px}
+
+    .prod-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    @media(max-width:1100px){.prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:800px){.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+    @media(max-width:480px){.prod-grid{grid-template-columns:1fr}}
+
+    .product{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#fff;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+    .product:hover{transform:translateY(-3px);box-shadow:0 12px 30px #302b2514}
+    .product .prod-img{overflow:hidden;aspect-ratio:4/3;background:#e9e3da;position:relative}
+    .product .prod-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+    .product:hover .prod-img img{transform:scale(1.06)}
+    .product-body{padding:16px;display:flex;flex-direction:column;flex:1}
+    .product-body .eyebrow{font-size:.68rem;margin-bottom:4px}
+    .product-body h3{font-size:1.15rem;font-weight:800;line-height:1.25;margin:0 0 6px}
+    .product-body p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.45}
+    .product-body .price{margin-top:12px;font-size:1.1rem;font-weight:800;color:var(--deep)}
+    .product-body .price small{font-weight:400;color:var(--muted);font-size:.82rem}
+    .product-body .rating{font-size:.85rem;color:var(--muted);margin-top:4px}
+
+    .shop-empty{display:none;padding:40px 24px;text-align:center;background:#fff;border:1px dashed #b8a18e;border-radius:16px;color:var(--muted)}
+    .shop-empty.show{display:block}
+    .shop-empty h3{margin:0 0 6px;color:var(--deep);font-size:1.15rem}
+
+    .shop-cta{margin-top:44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--deep);color:#fff;border-radius:18px;padding:26px 28px}
+    .shop-cta h2{margin:0;font-size:1.35rem;color:#fff}
+    .shop-cta p{margin:6px 0 0;color:#e8dcd0;font-size:15px}
+    .shop-cta .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+    @media(max-width:1100px){.nav-inner{gap:13px}}
+    @media(max-width:800px){
+      .header-main{flex-wrap:wrap;gap:10px}
+      .header-search{order:3;max-width:none;flex-basis:100%;margin-left:0}
+      .mobile-toggle{display:block}
+      .nav-strip{display:none}.nav-strip.open{display:block}
+      .nav-inner{align-items:stretch;flex-direction:column;gap:0;padding-block:8px}
+      .nav-link,.category-trigger{text-align:left;width:100%;padding:10px}
+      .category-dropdown{position:static;box-shadow:none;margin:0 0 8px 12px}
+    }
+    @media(max-width:540px){.desktop-label{display:none}}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-main">
+    <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="Bri-Tiles home">
+      <span aria-hidden="true" class="grid grid-cols-2 gap-0.5" style="transform:rotate(-12deg);width:28px;height:28px;">
+        <span style="background:#d95722"></span><span style="background:#edb17b"></span>
+        <span style="background:#b2a58f"></span><span style="background:#302b25"></span>
+      </span>
+      <span class="serif" style="font-size:44px;font-family:Garamond;color:#302b25;font-weight:600;">Bri-Tiles</span>
+    </a>
+
+    <form id="header-search-form" class="header-search" role="search">
+      <label for="header-search" class="sr-only">Search tiles</label>
+      <input id="header-search" type="search" placeholder="Search tiles, finishes, spaces…" aria-label="Search tiles">
+      <button type="submit">Search</button>
+    </form>
+
+    <a href="cart.html"
+       class="ml-auto font-bold whitespace-nowrap"
+       aria-label="View cart"
+       style="color:inherit;text-decoration:none;"
+       onclick="alert('Cart is coming soon!'); return false;">
+       ▣ <span class="desktop-label">Bag</span>
+        <span id="cart-count" class="count" hidden></span>
+      </a>
+
+    <button id="mobile-toggle" class="mobile-toggle" type="button"
+            aria-controls="main-nav" aria-expanded="false"
+            aria-label="Open navigation menu">☰</button>
+  </div>
+
+  <nav id="main-nav" class="nav-strip" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="nav-link" href="faq.html">FAQ</a>
+
+      <div class="category-menu">
+        <a class="nav-link" href="categories.html" id="categories-top-link">Categories</a>
+        <button id="category-trigger" class="category-trigger" type="button"
+                aria-expanded="false" aria-controls="category-dropdown"
+                aria-label="Open category menu">⌄</button>
+        <div id="category-dropdown" class="category-dropdown" hidden>
+          <a href="categories.html">★ All Categories</a>
+          <div class="dd-divider"></div>
+          <a href="category-bathroom.html">Bathroom</a>
+          <a href="category-living.html">Living Room</a>
+          <a href="category-kitchen.html">Kitchen</a>
+          <a href="category-offices.html">Offices</a>
+          <a href="category-commercial.html">Commercial Houses</a>
+        </div>
+      </div>
+
+      <a class="nav-link" href="gallery.html">Gallery</a>
+      <a class="nav-link active" href="shop.html" aria-current="page">Shop</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="view wrap">
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li aria-hidden="true">›</li>
+        <li aria-current="page">Shop</li>
+      </ol>
+    </nav>
+
+    <div class="quick-links" aria-label="Quick links">
+      <a href="index.html">Home</a>
+      <a href="categories.html">Categories</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Bag</a>
+    </div>
+
+    <div class="shop-hero">
+      <p class="eyebrow" style="margin-bottom:8px;">The catalogue</p>
+      <h1 class="page-title">Shop the tiles.</h1>
+      <p>Every finish in the collection, organised by room and price. Use the filters to narrow the list, or open a product to see details, sizes, and finishes.</p>
+    </div>
+
+    <div class="shop-search-wrap">
+      <label for="shop-search" class="sr-only">Search tiles</label>
+      <input id="shop-search" type="search"
+             placeholder="Search by name or description — e.g. oak, marble, herringbone…">
+    </div>
+    <p id="search-banner" class="muted" hidden style="margin:0 0 16px;font-size:15px;"></p>
+
+    <div class="shop-toolbar">
+      <div class="shop-filters" role="group" aria-label="Filter by room">
+        <button class="pill active" data-room="all" aria-pressed="true">All</button>
+        <button class="pill" data-room="bathroom" aria-pressed="false">Bathroom</button>
+        <button class="pill" data-room="kitchen" aria-pressed="false">Kitchen</button>
+        <button class="pill" data-room="living" aria-pressed="false">Living Room</button>
+        <button class="pill" data-room="offices" aria-pressed="false">Offices</button>
+        <button class="pill" data-room="commercial" aria-pressed="false">Commercial</button>
+      </div>
+      <div class="shop-price">
+        <label for="price-filter">Sort / filter</label>
+        <select id="price-filter">
+          <option value="default">Default</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="rating">Top rated</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="shop-count" id="shop-count" aria-live="polite">12 tiles</p>
+
+    <div class="prod-grid" id="prod-grid"></div>
+
+    <div class="shop-empty" id="shop-empty">
+      <h3>No tiles match this filter</h3>
+      <p>Try “All”, a different room, or clear the search.</p>
+    </div>
+
+    <div class="shop-cta">
+      <div>
+        <h2>Need help choosing?</h2>
+        <p>Browse our room collections or send us a message.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="categories.html" class="action">Browse categories ↗</a>
+        <a href="contact.html" class="action outline">Contact us ↗</a>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap grid md:grid-cols-3 gap-8">
+    <div>
+      <p class="serif" style="font-size:28px;color:#f8f5f1;font-weight:600;">Bri-Tiles</p>
+      <p class="text-[#d5cbc0] mt-3">Thoughtful tiles for lived-in spaces. An illustrative storefront.</p>
+      <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+    </div>
+
+    <nav aria-label="Footer links" class="flex flex-wrap content-start gap-x-5 gap-y-3">
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Bag</a>
+    </nav>
+
+    <div>
+      <p class="font-bold mb-3" style="color:#f8f5f1;">Follow Bri-Tiles</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-2">
+
+        <a href="https#" onclick="alert('Tiktok is coming soon!'); return false;"
+           class="inline-flex items-center gap-1 underline"><i data-lucide="music-2"></i><span>TikTok</span></a>
+        <a href="https#" onclick="alert('YouTube is coming soon!'); return false;"
+           class="inline-flex items-center gap-1 underline"><i data-lucide="youtube"></i><span>YouTube</span></a>
+        <a href="https#" onclick="alert('Facebook is coming soon!'); return false;"
+           class="inline-flex items-center gap-1 underline"><i data-lucide="facebook"></i><span>Facebook</span></a>
+
+      </div>
+      <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+      <button id="back-top" type="button" class="underline mt-4 block mx-auto">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var PRODUCTS = [
+    { id:"ivory",      name:"Ivory Travertine",       description:"Porcelain · matte marble-look · 600 × 600 mm",      price:45000, rating:4.9, room:"bathroom",   src:"Tiles/bathrom2.jpeg" },
+    { id:"ivory",      name:"Ivory Travertine",       description:"Porcelain · matte marble-look · 600 × 600 mm",      price:45000, rating:4.9, room:"bathroom",   src:"Tiles/FB_IMG_1791567033841.jpg" },
+    { id:"ivory",      name:"Ivory Travertine",       description:"Porcelain · matte marble-look · 600 × 600 mm",      price:45000, rating:4.9, room:"bathroom",   src:"Tiles/FB_IMG_1792323334229.jpg" },
+    { id:"mosaic",     name:"Ivory Travertine",          description:"Ceramic · patterned bathroom mosaic · 300 × 300 mm", price:59000, rating:4.9, room:"bathroom",   src:"Tiles/bathroom.jpg" },
+    { id:"ivory",      name:"Ivory Travertine",       description:"Porcelain · matte marble-look · 600 × 600 mm",      price:45000, rating:4.9, room:"bathroom",   src:"Tiles/FB_IMG_1792340224221.jpg" },
+    { id:"ivory",      name:"Ivory Travertine",       description:"Porcelain · matte marble-look · 600 × 600 mm",      price:45000, rating:4.9, room:"bathroom",   src:"Tiles/FB_IMG_1792324572940.jpg" },
+    { id:"ivory",      name:"Ivory Travertine",       description:"Porcelain · matte marble-look · 600 × 600 mm",      price:45000, rating:4.9, room:"bathroom",   src:"Tiles/FB_IMG_1792340090515.jpg" },
+    { id:"ivory",      name:"Ivory Travertine",       description:"Porcelain · matte marble-look · 600 × 600 mm",      price:45000, rating:4.9, room:"bathroom",   src:"Tiles/SmartSelect_20261018_135120_Alibabacom.jpg" },
+
+
+    { id:"siena",      name:"Siena Terracotta",       description:"Ceramic · warm textured floor · 300 × 300 mm",       price:98000, rating:4.8, room:"living",     src:"Tiles/livingfron.jpg" },
+    { id:"siena",      name:"Siena Terracotta",       description:"Ceramic · warm textured floor · 300 × 300 mm",       price:98000, rating:4.8, room:"living",     src:"Tiles/FB_IMG_1791567043698.jpg" },
+    { id:"siena",      name:"Siena Terracotta",       description:"Ceramic · warm textured floor · 300 × 300 mm",       price:98000, rating:4.8, room:"living",     src:"Tiles/FB_IMG_1791251275933.jpg" },
+    { id:"siena",      name:"Siena Terracotta",       description:"Ceramic · warm textured floor · 300 × 300 mm",       price:98000, rating:4.8, room:"living",     src:"Tiles/FB_IMG_1792324472854.jpg" },
+    { id:"siena",      name:"Siena Terracotta",       description:"Ceramic · warm textured floor · 300 × 300 mm",       price:98000, rating:4.8, room:"living",     src:"Tiles/FB_IMG_1792340094986.jpg" },
+    { id:"siena",      name:"Siena Terracotta",       description:"Ceramic · warm textured floor · 300 × 300 mm",       price:98000, rating:4.8, room:"living",     src:"Tiles/FB_IMG_1792324526565.jpg" },
+     { id:"wood",       name:"Savannah Oak",           description:"Porcelain · wood-look plank · 200 × 1200 mm",        price:32000, rating:4.8, room:"living",     src:"Tiles/livingroom.jpg" },
+    { id:"pattern",    name:"Savannah Pattern",         description:"Ceramic · decorative geometric tile · 200 × 200 mm", price:68000, rating:4.8, room:"living",     src:"Tiles/disssplay.jpg" },
+    
+    { id:"atlas",      name:"Atlas Outdoor Stone",    description:"Porcelain · textured outdoor tile · 600 × 600 mm",   price:68000, rating:4.7, room:"commercial", src:"Tiles/FB_IMG_1791567048996.jpg" },
+    { id:"atlas",      name:"Atlas Outdoor Stone",    description:"Porcelain · textured outdoor tile · 600 × 600 mm",   price:68000, rating:4.7, room:"commercial", src:"Tiles/SmartSelect_20261018_085518_Alibabacom.jpg" },
+    { id:"atlas",      name:"Atlas Outdoor Stone",    description:"Porcelain · textured outdoor tile · 600 × 600 mm",   price:68000, rating:4.7, room:"commercial", src:"Tiles/images (2).jpeg" },
+    { id:"atlas",      name:"Atlas Outdoor Stone",    description:"Porcelain · textured outdoor tile · 600 × 600 mm",   price:68000, rating:4.7, room:"commercial", src:"Tiles/FB_IMG_1792340117534.jpg" },
+    { id:"atlas",      name:"Atlas Outdoor Stone",    description:"Porcelain · textured outdoor tile · 600 × 600 mm",   price:68000, rating:4.7, room:"commercial", src:"Tiles/FB_IMG_1792324576245.jpg" },
+    { id:"atlas",      name:"Atlas Outdoor Stone",    description:"Porcelain · textured outdoor tile · 600 × 600 mm",   price:68000, rating:4.7, room:"commercial", src:"Tiles/images (6).jpeg" },
+    { id:"atlas",      name:"Atlas Outdoor Stone",    description:"Porcelain · textured outdoor tile · 600 × 600 mm",   price:68000, rating:4.7, room:"commercial", src:"Tiles/images (1) - Copy.jpeg" },
+    { id:"atlas",      name:"Atlas Outdoor Stone",    description:"Porcelain · textured outdoor tile · 600 × 600 mm",   price:68000, rating:4.7, room:"commercial", src:"Tiles/displayyy.jpg" },
+
+    { id:"backs",      name:"Herringbone Backlash",   description:"Ceramic · kitchen wall tile · 75 × 300 mm",          price:45000, rating:4.6, room:"kitchen",    src:"Tiles/FB_IMG_1792323268233.jpg" },
+    { id:"backslash", name:"Herringbone Backslash", description:"Ceramic · kitchen wall tile · 75 × 300 mm",          price:55000, rating:4.6, room:"kitchen",    src:"Tiles/display.jpg" },
+    { id:"backs",      name:"Herringbone Backlash",   description:"Ceramic · kitchen wall tile · 75 × 300 mm",          price:65000, rating:4.6, room:"kitchen",    src:"Tiles/FB_IMG_1792325453179.jpg" },
+    { id:"backs",      name:"Herringbone Backlash",   description:"Ceramic · kitchen wall tile · 75 × 300 mm",          price:75000, rating:4.6, room:"kitchen",    src:"Tiles/FB_IMG_1790338876964.jpg" },
+    { id:"backs",      name:"Herringbone Backslash",   description:"Ceramic · kitchen wall tile · 75 × 300 mm",          price:85000, rating:4.6, room:"kitchen",    src:"Tiles/FB_IMG_1792323305719.jpg" },
+    { id:"ceramic",    name:"Classic White Ceramic",  description:"Ceramic · glossy wall tile · 100 × 200 mm",          price:74000, rating:4.7, room:"kitchen",    src:"Tiles/kitchen22.webp" },
+    { id:"ceramic",    name:"Classic White Ceramic",  description:"Ceramic · glossy wall tile · 100 × 200 mm",          price:94000, rating:4.7, room:"kitchen",    src:"Tiles/FB_IMG_1792340197972.jpg" },
+    { id:"ceramic",    name:"Classic White Ceramic",  description:"Ceramic · glossy wall tile · 100 × 200 mm",          price:84000, rating:4.7, room:"kitchen",    src:"Tiles/FB_IMG_1792340121015.jpg" },
+
+    { id:"urban",     name:"Urban stones",           description:"Porcelain · matte floor tile · 600 × 1200 mm",       price:32000, rating:4.9, room:"offices",    src:"Tiles/FB_IMG_1792324505000.jpg" },
+    { id:"urban",     name:"Urban stone",           description:"Porcelain · matte floor tile · 600 × 1200 mm",       price:42000, rating:4.9, room:"offices",    src:"Tiles/FB_IMG_1792324451585.jpg" },
+    { id:"urban",     name:"Urban stones",           description:"Porcelain · matte floor tile · 600 × 1200 mm",       price:52000, rating:4.9, room:"offices",    src:"Tiles/FB_IMG_1792324498168.jpg" },
+    { id:"urban",     name:"Urban stones",           description:"Porcelain · matte floor tile · 600 × 1200 mm",       price:62000, rating:4.9, room:"offices",    src:"Tiles/FB_IMG_1791567094809.jpg" },
+    { id:"urban",     name:"Urban stones",           description:"Porcelain · matte floor tile · 600 × 1200 mm",       price:72000, rating:4.9, room:"offices",    src:"Tiles/FB_IMG_1792339426210.jpg" },
+    { id:"urban",     name:"Urban stones",           description:"Porcelain · matte floor tile · 600 × 1200 mm",       price:82000, rating:4.9, room:"offices",    src:"Tiles/FB_IMG_1792325353728.jpg" },
+    { id:"urban",      name:"Urban Charcoal",         description:"Porcelain · matte floor tile · 600 × 1200 mm",       price:92000, rating:4.9, room:"offices",    src:"Tiles/disooooo.jpg" },
+    { id:"urban",     name:"Urban stones",           description:"Porcelain · matte floor tile · 600 × 1200 mm",       price:90000, rating:4.9, room:"offices",    src:"Tiles/FB_IMG_1790952646241.jpg" }
+  ];
+
+  var gridEl      = document.getElementById("prod-grid");
+  var emptyEl     = document.getElementById("shop-empty");
+  var countEl     = document.getElementById("shop-count");
+  var pills       = Array.prototype.slice.call(document.querySelectorAll(".shop-filters .pill"));
+  var priceSel    = document.getElementById("price-filter");
+  var searchInput = document.getElementById("shop-search");
+  var bannerEl    = document.getElementById("search-banner");
+  var total       = PRODUCTS.length;
+
+  var params   = new URLSearchParams(window.location.search);
+  var urlQuery = (params.get("q") || "").trim();
+
+  if (searchInput && urlQuery) searchInput.value = urlQuery;
+
+  if (bannerEl && urlQuery) {
+    bannerEl.hidden = false;
+    bannerEl.innerHTML = 'Showing results for "<strong>' +
+      escapeHTML(urlQuery) + '</strong>". ' +
+      '<a href="shop.html" style="color:#a43e16;font-weight:700;">Clear search</a>';
+  }
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function escapeXML(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&apos;" }[c];
+    });
+  }
+  function money(n) { return "UGX " + Number(n).toLocaleString("en-UG"); }
+
+  function placeholderFor(prod) {
+    var name = escapeXML(prod.name);
+    var path = escapeXML(prod.src);
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
+        '<rect fill="#e8e2da" width="400" height="300"/>' +
+        '<text x="200" y="120" text-anchor="middle" font-family="Garamond,serif" font-weight="700" font-size="22" fill="#302b25">' + name + '</text>' +
+        '<text x="200" y="150" text-anchor="middle" font-family="Garamond,serif" font-size="13" fill="#675f57">Image not found</text>' +
+        '<text x="200" y="185" text-anchor="middle" font-family="monospace" font-size="12" fill="#a43e16">' + path + '</text>' +
+        '<text x="200" y="220" text-anchor="middle" font-family="Garamond,serif" font-size="12" fill="#675f57">Add this file to your project</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  }
+
+  function cardHTML(p) {
+    return '' +
+      '<a class="product" href="product.html?id=' + p.id + '">' +
+        '<div class="prod-img">' +
+          '<img src="' + p.src + '" alt="' + escapeHTML(p.name) + '" loading="lazy" data-fallback-src="' + escapeXML(p.src) + '" data-fallback-name="' + escapeXML(p.name) + '">' +
+        '</div>' +
+        '<div class="product-body">' +
+          '<p class="eyebrow">Tile</p>' +
+          '<h3>' + p.name + '</h3>' +
+          '<p>' + p.description + '</p>' +
+          '<p class="price">' + money(p.price) + ' <small>/ m²</small></p>' +
+          '<p class="rating">★ ' + p.rating.toFixed(1) + '</p>' +
+        '</div>' +
+      '</a>';
+  }
+
+  function attachImageFallbacks() {
+    if (!gridEl) return;
+    var imgs = gridEl.querySelectorAll(".prod-img img");
+    Array.prototype.forEach.call(imgs, function (img) {
+      var swap = function () {
+        if (img.dataset.swapped) return;
+        img.dataset.swapped = "1";
+        var fakeProd = {
+          name: img.getAttribute("data-fallback-name") || "Tile",
+          src:  img.getAttribute("data-fallback-src")  || ""
+        };
+        img.src = placeholderFor(fakeProd);
+        img.style.objectFit = "contain";
+      };
+      if (img.complete && img.naturalWidth === 0) {
+        swap();
+      } else {
+        img.addEventListener("error", swap);
+      }
+    });
+  }
+
+  var state = {
+    room:  "all",
+    sort:  "default",
+    query: urlQuery.toLowerCase()
+  };
+
+  function render() {
+    var list = PRODUCTS.slice();
+
+    if (state.room !== "all") {
+      list = list.filter(function (p) { return p.room === state.room; });
+    }
+    if (state.query) {
+      list = list.filter(function (p) {
+        var hay = (p.name + " " + p.description + " " + p.room).toLowerCase();
+        return hay.indexOf(state.query) !== -1;
+      });
+    }
+
+    if (state.sort === "low")    list.sort(function (a,b) { return a.price - b.price; });
+    if (state.sort === "high")   list.sort(function (a,b) { return b.price - a.price; });
+    if (state.sort === "rating") list.sort(function (a,b) { return b.rating - a.rating; });
+
+    if (gridEl) gridEl.innerHTML = list.map(cardHTML).join("");
+    if (emptyEl) emptyEl.classList.toggle("show", list.length === 0);
+
+    if (countEl) {
+      var label = list.length + (list.length === 1 ? " tile" : " tiles");
+      if (state.query || state.room !== "all") label += " (of " + total + ")";
+      countEl.textContent = label;
+    }
+
+    attachImageFallbacks();
+  }
+
+  pills.forEach(function (p) {
+    p.addEventListener("click", function () {
+      state.room = p.getAttribute("data-room");
+      pills.forEach(function (q) {
+        var active = q === p;
+        q.classList.toggle("active", active);
+        q.setAttribute("aria-pressed", String(active));
+      });
+      render();
+    });
+  });
+
+  if (priceSel) {
+    priceSel.addEventListener("change", function () {
+      state.sort = priceSel.value;
+      render();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      state.query = searchInput.value.trim().toLowerCase();
+      render();
+    });
+  }
+
+  render();
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var mobile = document.getElementById("mobile-toggle");
+  var nav    = document.getElementById("main-nav");
+  if (mobile && nav) {
+    mobile.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      mobile.setAttribute("aria-expanded", String(open));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#main-nav a"), function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("open");
+        mobile.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+  var trigger  = document.getElementById("category-trigger");
+  var dropdown = document.getElementById("category-dropdown");
+  if (trigger && dropdown) {
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var open = dropdown.hidden;
+      dropdown.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".category-menu")) {
+        dropdown.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { dropdown.hidden = true; trigger.setAttribute("aria-expanded", "false"); }
+    });
+  }
+  var backTop = document.getElementById("back-top");
+  if (backTop) backTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  var searchForm = document.getElementById("header-search-form");
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = document.getElementById("header-search");
+      var q = input ? input.value.trim() : "";
+      window.location.href = "shop.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+    });
+  }
+
+  /* ✅ ADDED: render Lucide icons (footer socials) */
+  if (window.lucide) window.lucide.createIcons();
+})();
+</script>
+
+</body>
+</html>

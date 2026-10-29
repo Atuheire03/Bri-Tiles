@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bri-Tiles | Find your finish</title>
+  <meta name="description" content="Bri-Tiles — thoughtful tiles for lived-in spaces. Browse finishes for bathrooms, kitchens, living rooms, offices and commercial interiors.">
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root{--orange:#d95722;--deep:#302b25;--muted:#675f57;--line:#e8e2da;--sand:#f7f5f1}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;width:100%;font-family:"EB Garamond",serif;color:var(--deep);background:var(--sand)}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    [hidden]{display:none!important}
+    :focus-visible{outline:3px solid #b44013!important;outline-offset:3px}
+
+    .wrap{width:100%;max-width:1320px;margin:auto;padding-inline:clamp(16px,3vw,40px)}
+    .serif{letter-spacing:-.035em}
+    .muted{color:var(--muted)}
+    .eyebrow{color:#a43e16;text-transform:uppercase;letter-spacing:.16em;font-size:.83rem;font-weight:800;margin:0}
+    .page-title{font-size:clamp(2.3rem,4.5vw,4rem);line-height:1.06;font-weight:600;letter-spacing:-.035em;margin:0}
+    .section-title{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.12;font-weight:600;letter-spacing:-.035em;margin:0}
+
+    .view{padding-block:42px 85px;min-height:480px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(18px,3vw,30px)}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:800;text-align:center;transition:transform .2s,background .2s;text-decoration:none;font-size:16px}
+    .action:hover{background:#a83e15;transform:translateY(-2px)}
+    .outline{background:#fff;color:var(--deep);border:1px solid var(--line)}
+    .outline:hover{background:#f3eee8}
+    .pill{border:1px solid var(--line);border-radius:100px;background:#fff;padding:9px 16px;font-weight:700;white-space:nowrap}
+    .pill:hover,.pill.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+    .field{width:100%;min-height:45px;background:#fff;border:1px solid #958d85;border-radius:9px;padding:10px 13px}
+    .label{display:block;font-weight:700;margin-bottom:6px}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+    .header{position:sticky;top:0;z-index:40;background:#fffdfa;box-shadow:0 1px 0 var(--line)}
+    .header-main{display:flex;align-items:center;gap:20px;padding-block:13px}
+    .header-search{display:flex;flex:0 1 520px;max-width:650px;margin-left:auto;border:2px solid var(--orange);border-radius:11px;overflow:hidden;background:#fff}
+    .header-search input{min-width:0;flex:1;border:0;padding:10px 13px;outline:none;background:transparent}
+    .header-search button{background:var(--orange);color:#fff;padding:0 17px;font-weight:800;border:0}
+    .nav-strip{border-top:1px solid var(--line)}
+    .nav-inner{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,28px);min-height:46px;font-weight:700}
+    .nav-link,.category-trigger{background:none;border:0;padding:8px 0;white-space:nowrap;color:var(--deep);text-decoration:none;font-weight:700;font-size:16px}
+    .nav-link:hover,.category-trigger:hover,.nav-link.active,.category-trigger.active{color:var(--orange)}
+    .nav-link.active,.category-trigger.active{text-decoration:underline;text-underline-offset:6px}
+    .category-menu{position:relative}
+    .category-dropdown{position:absolute;top:100%;left:-15px;min-width:205px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 35px #302b2525;z-index:50}
+    .category-dropdown a{display:block;padding:9px 12px;border-radius:7px;color:var(--deep);text-decoration:none}
+    .category-dropdown a:hover,.category-dropdown a.active{background:var(--sand);color:var(--orange)}
+    .mobile-toggle{display:none;border:1px solid var(--line);padding:7px 11px;border-radius:9px;font-weight:700;background:#fff}
+    .count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:var(--orange);color:#fff;font-size:12px}
+
+    .hero{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:20px;background:#f4e6d6;min-height:410px}
+    .hero-copy{padding:clamp(26px,5vw,70px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .carousel{position:relative;width:100%;height:clamp(350px,38vw,520px);overflow:hidden;background:#e9e3da}
+    .carousel-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+    .carousel-slide.active{opacity:1;visibility:visible}
+    .carousel-slide img{width:100%;height:100%;object-fit:cover;display:block}
+    .dots{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3}
+    .dots button{width:25px;height:6px;border:0;border-radius:10px;background:#ffffff99}
+    .dots button.active{background:#fff}
+    .carousel-arrow{position:absolute;top:50%;z-index:2;width:44px;height:44px;border:1px solid #fff8;border-radius:50%;background:#302b25d9;color:#fff;font-size:1.6rem;line-height:1;transform:translateY(-50%)}
+    .carousel-arrow.prev{left:16px}.carousel-arrow.next{right:16px}
+    .carousel-toggle{position:absolute;right:16px;bottom:39px;width:38px;height:38px;border-radius:50%;background:#302b25d9;color:#fff;border:1px solid #fff8;z-index:3}
+
+    .flash{display:flex;justify-content:space-between;align-items:center;gap:18px;background:var(--deep);color:#fff;border-radius:18px;padding:25px 29px}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+    .product{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 6px 25px #302b2508}
+    .product img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e3da;display:block}
+    .product-body{display:flex;flex:1;flex-direction:column;padding:16px}
+    .product h3{font-size:1.22rem;font-weight:800;line-height:1.2;margin:6px 0 4px}
+    .product .price{font-size:1.2rem;font-weight:800;margin:12px 0 0}
+    .chips{display:flex;flex-wrap:wrap;gap:9px}
+    .space-card{display:block;overflow:hidden;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+    .space-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #302b2514}
+    .space-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+    .gallery-card{min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;transition:transform .2s,box-shadow .2s;cursor:pointer;margin:0}
+    .gallery-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #302b2514}
+    .gallery-card:hover img{filter:saturate(1.15)}
+    .gallery-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e3da}
+    .gallery-card figcaption{min-height:88px;padding:16px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .row-line{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}
+
+    .footer{position:relative;background:var(--deep);color:#f8f5f1;padding:48px 0 78px}
+    .footer a{color:#f8f5f1;text-decoration:none}
+    .footer a:hover{text-decoration:underline}
+    .footer #back-top{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:none;border:0;color:#f8f5f1;cursor:pointer}
+
+    .toast{position:fixed;bottom:20px;right:20px;z-index:90;max-width:min(390px,calc(100% - 40px));padding:13px 18px;border-radius:10px;background:var(--deep);color:#fff}
+    .map-placeholder{min-height:210px;display:grid;place-items:center;text-align:center;border:1px dashed #b8a18e;border-radius:15px;background:repeating-linear-gradient(45deg,#f0ebe4,#f0ebe4 12px,#f7f5f1 12px,#f7f5f1 24px)}
+
+    details.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}
+    details.faq-item summary{font-weight:700;cursor:pointer;font-size:1.05rem}
+    details.faq-item[open] summary{color:var(--orange)}
+
+    .lightbox{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:100;padding:24px}
+    .lightbox.open{display:grid}
+    .lightbox img{max-width:min(1000px,95vw);max-height:88vh;border-radius:10px;box-shadow:0 20px 60px #000a}
+    .lightbox button{position:absolute;top:20px;right:24px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem;font-weight:800;cursor:pointer}
+
+    @media(max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.nav-inner{gap:13px}}
+    @media(max-width:800px){
+      .header-main{flex-wrap:wrap;gap:10px}
+      .header-search{order:3;max-width:none;flex-basis:100%;margin-left:0}
+      .mobile-toggle{display:block}
+      .nav-strip{display:none}
+      .nav-strip.open{display:block}
+      .nav-inner{align-items:stretch;flex-direction:column;gap:0;padding-block:8px}
+      .nav-link,.category-trigger{text-align:left;width:100%;padding:10px}
+      .category-dropdown{position:static;box-shadow:none;margin:0 0 8px 12px}
+      .hero{grid-template-columns:1fr}
+      .carousel{height:280px}
+      .cards,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:540px){
+      .cards{gap:10px}
+      .gallery-grid{grid-template-columns:1fr;gap:16px}
+      .product-body{padding:12px}
+      .flash{align-items:flex-start;flex-direction:column}
+      .row-line{align-items:flex-start;flex-direction:column}
+      .desktop-label{display:none}
+    }
+    @media(max-width:390px){.cards{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="wrap header-main">
+      <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="Bri-Tiles home">
+        <span aria-hidden="true" class="grid grid-cols-2 gap-0.5" style="transform:rotate(-12deg);width:28px;height:28px;">
+          <span style="background:#d95722"></span><span style="background:#edb17b"></span>
+          <span style="background:#b2a58f"></span><span style="background:#302b25"></span>
+        </span>
+        <span class="serif font-semibold" style="font-size:44px;font-family:Garamond;color:#302b25;font-weight:600;">Bri-Tiles</span>
+      </a>
+
+      <form id="header-search-form" class="header-search" role="search">
+        <label for="header-search" class="sr-only">Search tiles</label>
+        <input id="header-search" type="search" placeholder="Search tiles, finishes, spaces…" aria-label="Search tiles">
+        <button type="submit">Search</button>
+      </form>
+
+      <a href="cart.html"
+       class="ml-auto font-bold whitespace-nowrap"
+       aria-label="View cart"
+       style="color:inherit;text-decoration:none;"
+       onclick="alert('Cart is coming soon!'); return false;">
+       ▣ <span class="desktop-label">Bag</span>
+        <span id="cart-count" class="count" hidden></span>
+      </a>
+
+      <button id="mobile-toggle" class="mobile-toggle" type="button"
+              aria-controls="main-nav" aria-expanded="false"
+              aria-label="Open navigation menu">☰</button>
+    </div>
+
+    <nav id="main-nav" class="nav-strip" aria-label="Main navigation">
+      <div class="wrap nav-inner">
+        <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="about.html">About Us</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+
+        <div class="category-menu">
+          <button id="category-trigger" class="category-trigger" type="button"
+                  aria-expanded="false" aria-controls="category-dropdown">Categories ⌄</button>
+          <div id="category-dropdown" class="category-dropdown" hidden>
+            <a href="category-bathroom.html">Bathroom</a>
+            <a href="category-living.html">Living Room</a>
+            <a href="category-kitchen.html">Kitchen</a>
+            <a href="category-offices.html">Offices</a>
+            <a href="category-commercial.html">Commercial Houses</a>
+          </div>
+        </div>
+
+        <a class="nav-link" href="gallery.html">Gallery</a>
+        <a class="nav-link" href="shop.html">Shop</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <section class="view wrap">
+
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow mb-4" style="margin-bottom:16px;">THE BRIGHTER WAY TO TILE</p>
+          <h1 class="page-title" style="margin-bottom:20px;">Beautiful tiles. Better spaces.</h1>
+          <p class="leading-7 max-w-md" style="color:#554d43;font-size:16px;line-height:1.7;max-width:28rem;margin-bottom:28px;">
+            Find your finish in a collection made for the way we live — from
+            character-filled kitchens to calm, considered bathrooms.
+          </p>
+          <a class="action" href="shop.html">Shop the tile collection ↗</a>
+        </div>
+
+        <div id="hero-carousel" class="carousel"
+             role="region" aria-roledescription="carousel"
+             aria-label="Featured tile collection" tabindex="0">
+
+          <div class="carousel-slide active" role="group" aria-roledescription="slide" aria-label="Slide 1 of 5">
+            <img src="Tiles/livingfron.jpg"
+                 alt="Colorful ceramic tile samples displayed in a store"
+                 loading="eager" fetchpriority="high">
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 5">
+            <img src="Tiles/tile5.jpg"
+                 alt="Black marble bathroom with contemporary fixtures" loading="lazy">
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 5">
+            <img src="Tiles/tile6.jpg"
+                 alt="Modern kitchen with elegant cabinets and sleek backsplash" loading="lazy">
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 5">
+            <img src="Tiles/bathroom.jpg"
+                 alt="Elegant living room with sofas and ambient lighting" loading="lazy">
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="Slide 5 of 5">
+            <img src="Tiles/tile2.jpg"
+                 alt="Sunlit terrace with leaf shadows on terracotta tiles" loading="lazy">
+          </div>
+
+          <button id="carousel-prev" class="carousel-arrow prev" type="button" aria-label="Show previous slide">‹</button>
+          <button id="carousel-next" class="carousel-arrow next" type="button" aria-label="Show next slide">›</button>
+
+          <div class="dots" role="group" aria-label="Choose featured photograph"></div>
+
+          <button id="carousel-toggle" class="carousel-toggle" type="button"
+                  aria-label="Pause carousel" aria-pressed="false">Ⅱ</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 py-8 text-center font-bold">
+        <span>✦ Curated tile styles</span>
+        <span>✦ Spaces to inspire</span>
+        <span>✦ Prices in UGX</span>
+        <span>✦ Finishes for every room</span>
+      </div>
+
+      <div class="flash">
+        <div>
+          <p class="eyebrow" style="color:#ffb783;">THE MARKETPLACE EDIT</p>
+          <h2 class="section-title" style="color:#fff;margin-top:4px;">Standout surfaces, worth a closer look.</h2>
+          <p style="color:#e8dcd0;margin-top:4px;font-size:16px;">
+            Explore popular styles and illustrative prices per square metre.
+          </p>
+        </div>
+        <a href="shop.html" class="action shrink-0">Explore highlights ↗</a>
+      </div>
+
+      <section class="pt-14" style="padding-top:56px;" aria-labelledby="featured-title">
+        <p class="eyebrow" style="margin-bottom:4px;">Discover your next finish</p>
+        <div class="flex justify-between items-end gap-4 flex-wrap" style="margin-bottom:24px;">
+          <h2 id="featured-title" class="section-title">Fresh finds for your project</h2>
+          <a href="shop.html" class="font-bold underline" style="color:#a43e16;">View full catalogue ↗</a>
+        </div>
+        <div id="home-grid" class="cards"></div>
+      </section>
+
+      <section class="pt-14" style="padding-top:56px;" aria-labelledby="home-spaces">
+        <p class="eyebrow" style="margin-bottom:4px;">Find your space</p>
+        <h2 id="home-spaces" class="section-title" style="margin-bottom:24px;">Shop by room</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+
+          <a href="category-bathroom.html" class="space-card">
+            <img src="Tiles/bathrom2.jpeg"
+                 alt="Minimalist bathroom with bathtub and sleek fixtures" loading="lazy">
+            <span class="block p-4 font-bold">Bathroom ↗</span>
+          </a>
+
+          <a href="category-living.html" class="space-card">
+            <img src="Tiles/livingroom.jpg"
+                 alt="Living room with sofa, armchairs, and chandelier" loading="lazy">
+            <span class="block p-4 font-bold">Living Room ↗</span>
+          </a>
+
+          <a href="category-kitchen.html" class="space-card">
+            <img src="Tiles/kitchen33.jpg"
+                 alt="Modern kitchen with an elegant tile backs" loading="lazy">
+            <span class="block p-4 font-bold">Kitchen ↗</span>
+          </a>
+
+          <a href="category-offices.html" class="space-card">
+            <img src="Tiles/oficceeee.jpeg"
+                 alt="Bright minimalist office interior" loading="lazy">
+            <span class="block p-4 font-bold">Offices ↗</span>
+          </a>
+
+          <a href="category-commercial.html" class="space-card">
+            <img src="Tiles/displlay.jpg"
+                 alt="Contemporary office interior with a marble floor" loading="lazy">
+            <span class="block p-4 font-bold">Commercial Houses ↗</span>
+          </a>
+
+        </div>
+      </section>
+
+      <section class="grid md:grid-cols-2 gap-5" style="margin-top:56px;">
+        <div class="panel flex flex-col justify-center">
+          <p class="eyebrow">A little inspiration</p>
+          <h2 class="section-title" style="margin-top:12px;margin-bottom:12px;">Find a surface for your space.</h2>
+          <p class="muted" style="margin-bottom:20px;">
+            Explore considered interiors, from everyday kitchens to quiet bathrooms.
+          </p>
+          <a href="gallery.html" class="action self-start">Explore the gallery ↗</a>
+        </div>
+        <img class="w-full h-72 object-cover rounded-2xl"
+             style="height:288px;object-fit:cover;border-radius:16px;"
+             src="Tiles/showroom.jpg"
+             alt="Clay amphora in a warm interior with tiled flooring" loading="lazy">
+      </section>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap grid md:grid-cols-3 gap-8">
+      <div>
+        <p class="serif" style="font-size:28px;color:#f8f5f1;font-weight:600;">Bri-Tiles</p>
+        <p class="text-[#d5cbc0] mt-3">Thoughtful tiles for lived-in spaces. An illustrative storefront.</p>
+        <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+      </div>
+
+      <nav aria-label="Footer links" class="flex flex-wrap content-start gap-x-5 gap-y-3">
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Bag</a>
+      </nav>
+
+      <div>
+        <p class="font-bold mb-3" style="color:#f8f5f1;">Follow Bri-Tiles</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2">
+
+          <a href="https="#" onclick="alert('Tiktok is coming soon!'); return false;"
+             class="inline-flex items-center gap-1 underline"><i data-lucide="music-2"></i><span>TikTok</span></a>
+          <a href="https="#" onclick="alert('YouTube is coming soon!'); return false;"
+             class="inline-flex items-center gap-1 underline"><i data-lucide="youtube"></i><span>YouTube</span></a>
+          <a href="https="#" onclick="alert('Facebook is coming soon!'); return false;"
+             class="inline-flex items-center gap-1 underline"><i data-lucide="facebook"></i><span>Facebook</span></a>
+
+        </div>
+        <p class="text-[#d5cbc0] mt-5">Kampala, Uganda · No online payments accepted.</p>
+        <button id="back-top" type="button" class="underline mt-4 block mx-auto">Back to top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="data-error" class="toast" role="alert" hidden style="background:#842e1c;bottom:80px;">
+    <span id="data-error-message"></span>
+    <button id="retry-data" type="button" class="underline font-bold" style="margin-left:8px;background:none;border:0;color:#fff;cursor:pointer;">Retry</button>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var $  = function (s) { return document.querySelector(s); };
+    var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+    /* ---------- PRODUCT DATA ---------- */
+    var PRODUCTS = {
+      ivory:      { name:"Ivory Travertine",       description:"Porcelain · matte marble-look · 600 × 600 mm",      price:45000, rating:4.9, src:"Tiles/FB_IMG_1792323268233.jpg" },
+      siena:      { name:"Siena Terracotta",       description:"Ceramic · warm textured floor · 300 × 300 mm",       price:58000, rating:4.8, src:"Tiles/FB_IMG_1791029935185.jpg" },
+      ceramic:    { name:"Classic White Ceramic",  description:"Ceramic · glossy wall tile · 100 × 200 mm",          price:54000, rating:4.7, src:"Tiles/disssplay.jpg" },
+      atlas:      { name:"Atlas Outdoor Stone",    description:"Porcelain · textured outdoor tile · 600 × 600 mm",   price:68000, rating:4.7, src:"Tiles/FB_IMG_1792324590056.jpg" },
+      wood:       { name:"Savannah Oak",           description:"Porcelain · wood-look plank · 200 × 1200 mm",        price:32000, rating:4.8, src:"Tiles/FB_IMG_1792325267217.jpg" },
+      mosaic:     { name:"Indigo Mosaic",          description:"Ceramic · patterned bathroom mosaic · 300 × 300 mm", price:79000, rating:4.9, src:"Tiles/FB_IMG_1790873670342.jpg" },
+      backsplash: { name:"Herringbone Backsplash", description:"Ceramic · kitchen wall tile · 75 × 300 mm",          price:80000, rating:4.6, src:"Tiles/dissplay.jpg" },
+      pattern:    { name:"Kijani Pattern",         description:"Ceramic · decorative geometric tile · 200 × 200 mm", price:48000, rating:4.8, src:"Tiles/FB_IMG_1792324590056.jpg" },
+      urban:      { name:"Urban Charcoal",         description:"Porcelain · matte floor tile · 600 × 1200 mm",       price:92000, rating:4.9, src:"Tiles/FB_IMG_1792339277541.jpg" }
+    };
+
+    // Neutral placeholder shown when an image file can't be found
+    var PLACEHOLDER =
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">' +
+          '<rect width="100%" height="100%" fill="#e9e3da"/>' +
+          '<text x="50%" y="50%" fill="#8a7f74" font-family="Georgia,serif" font-size="16" ' +
+                'text-anchor="middle" dominant-baseline="middle">Image unavailable</text>' +
+        '</svg>'
+      );
+
+    function money(n) { return "UGX " + Number(n).toLocaleString("en-UG"); }
+
+    /* ---------- NAVIGATION ---------- */
+    function initNav() {
+      var trigger  = $("#category-trigger");
+      var dropdown = $("#category-dropdown");
+      var mobileBtn = $("#mobile-toggle");
+      var navStrip  = $("#main-nav");
+
+      if (trigger && dropdown) {
+        trigger.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var isOpen = !dropdown.hidden;
+          dropdown.hidden = isOpen;
+          trigger.setAttribute("aria-expanded", String(!isOpen));
+        });
+        document.addEventListener("click", function (e) {
+          if (!dropdown.hidden && !dropdown.contains(e.target) && e.target !== trigger) {
+            dropdown.hidden = true;
+            trigger.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      if (mobileBtn && navStrip) {
+        mobileBtn.addEventListener("click", function () {
+          var isOpen = navStrip.classList.toggle("open");
+          mobileBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      var backTop = $("#back-top");
+      if (backTop) backTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    }
+
+    /* ---------- HERO CAROUSEL (autoplay) ---------- */
+    function initCarousel() {
+      var carousel = document.getElementById("hero-carousel");
+      if (!carousel) return;
+
+      var slides   = carousel.querySelectorAll(".carousel-slide");
+      var dotsWrap = carousel.querySelector(".dots");
+      var toggle   = document.getElementById("carousel-toggle");
+      var prevBtn  = document.getElementById("carousel-prev");
+      var nextBtn  = document.getElementById("carousel-next");
+
+      if (!slides.length) return;
+
+      var current = 0;
+      var timer   = null;
+      var paused  = false;
+      var DELAY   = 4000; // 4 seconds per slide
+
+      // Build dots
+      if (dotsWrap && dotsWrap.children.length === 0) {
+        Array.prototype.forEach.call(slides, function (_, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-label", "Go to slide " + (i + 1));
+          if (i === 0) b.classList.add("active");
+          b.addEventListener("click", function () { goTo(i); restart(); });
+          dotsWrap.appendChild(b);
+        });
+      }
+      var dots = dotsWrap ? dotsWrap.querySelectorAll("button") : [];
+
+      function goTo(index) {
+        slides[current].classList.remove("active");
+        if (dots[current]) dots[current].classList.remove("active");
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add("active");
+        if (dots[current]) dots[current].classList.add("active");
+      }
+      function next() { goTo(current + 1); }
+      function prev() { goTo(current - 1); }
+
+      function start() {
+        stop();
+        if (paused) return;
+        timer = setInterval(next, DELAY);
+      }
+      function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+      function restart() { start(); }
+
+      carousel.addEventListener("mouseenter", stop);
+      carousel.addEventListener("mouseleave", function () { if (!paused) start(); });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stop();
+        else if (!paused) start();
+      });
+
+      if (nextBtn) nextBtn.addEventListener("click", function () { next(); restart(); });
+      if (prevBtn) prevBtn.addEventListener("click", function () { prev(); restart(); });
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          paused = !paused;
+          if (paused) {
+            stop();
+            toggle.textContent = "▶";
+            toggle.setAttribute("aria-label", "Play carousel");
+            toggle.setAttribute("aria-pressed", "true");
+          } else {
+            start();
+            toggle.textContent = "Ⅱ";
+            toggle.setAttribute("aria-label", "Pause carousel");
+            toggle.setAttribute("aria-pressed", "false");
+          }
+        });
+      }
+
+      carousel.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { next(); restart(); }
+        if (e.key === "ArrowLeft")  { prev(); restart(); }
+      });
+
+      // Always start autoplay
+      start();
+    }
+
+    /* ---------- FEATURED PRODUCTS GRID ---------- */
+    function initFeaturedGrid() {
+      var grid = document.getElementById("home-grid");
+      if (!grid) return;
+
+      var keys = ["ivory", "siena", "ceramic", "atlas", "wood", "mosaic", "backsplash", "pattern"];
+
+      grid.innerHTML = keys.map(function (k) {
+        var p = PRODUCTS[k];
+        if (!p) return "";
+        return '' +
+          '<article class="product">' +
+            '<a href="product.html?id=' + k + '" style="text-decoration:none;color:inherit;">' +
+              '<img src="' + p.src + '" alt="' + p.name + '" loading="lazy" width="400" height="300">' +
+              '<div class="product-body">' +
+                '<p class="eyebrow" style="font-size:.7rem;">Tile</p>' +
+                '<h3>' + p.name + '</h3>' +
+                '<p class="muted" style="font-size:.92rem;margin:0;">' + p.description + '</p>' +
+                '<p class="price">' + money(p.price) + ' <span class="muted" style="font-size:.85rem;font-weight:400;">/ m²</span></p>' +
+              '</div>' +
+            '</a>' +
+          '</article>';
+      }).join("");
+
+      // Graceful fallback for any missing/broken file
+      Array.prototype.forEach.call(grid.querySelectorAll("img"), function (img) {
+        img.addEventListener("error", function () {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = "1";
+          console.warn("Image not found:", img.getAttribute("src"));
+          img.src = PLACEHOLDER;
+          img.alt = "Image unavailable";
+        });
+      });
+    }
+
+    /* ---------- BOOT ---------- */
+    function boot() {
+      initNav();
+      initCarousel();
+      initFeaturedGrid();
+      if (window.lucide) window.lucide.createIcons();
+
+      var searchForm = document.getElementById("header-search-form");
+      if (searchForm) {
+        searchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var q = document.getElementById("header-search").value.trim();
+          window.location.href = "shop.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", boot);
+    } else {
+      boot();
+    }
+
+  })();
+  </script>
+
+</body>
+</html>
