@@ -131,11 +131,11 @@
         <div id="category-dropdown" class="category-dropdown" hidden>
           <a href="categories.html">★ All Categories</a>
           <div class="dd-divider"></div>
-          <a href="category-bathroom.html">Bathroom</a>
-          <a href="category-living.html">Living Room</a>
-          <a href="category-kitchen.html">Kitchen</a>
-          <a href="category-offices.html">Offices</a>
-          <a href="category-commercial.html">Commercial Houses</a>
+          <a href="gallery.html?filter=bathroom">Bathroom</a>
+          <a href="gallery.html?filter=living">Living Room</a>
+          <a href="gallery.html?filter=kitchen">Kitchen</a>
+          <a href="gallery.html?filter=offices">Offices</a>
+          <a href="gallery.html?filter=commercial">Commercial Houses</a>
         </div>
       </div>
       <a class="nav-link" href="gallery.html">Gallery</a>
@@ -182,24 +182,16 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
               Contact us
             </a>
-      <a href="cart.html"
-       class="ml-auto font-bold whitespace-nowrap"
-       aria-label="View cart"
-       style="color:inherit;text-decoration:none;"
-       onclick="alert('Cart is coming soon!'); return false;">
-       ▣ <span class="desktop-label">Bag</span>
-        <span id="cart-count" class="count" hidden></span>
-      </a>
           </div>
         </div>
       </aside>
 
       <div>
-       <form id="header-search-form" class="header-search" role="search">
-        <label for="header-search" class="sr-only">Search tiles</label>
-        <input id="header-search" type="search" placeholder="Search tiles, finishes, spaces…" aria-label="Search tiles">
-        <button type="submit">Search</button>
-      </form>
+        <div class="faq-search-wrap">
+          <label for="faq-search" class="sr-only">Search frequently asked questions</label>
+          <input id="faq-search" class="field faq-search" type="search"
+                 placeholder="Search questions..." aria-label="Search frequently asked questions">
+        </div>
         <p class="faq-count" id="faq-count" aria-live="polite">8 questions</p>
 
         <section class="faq-group" id="group-choosing" aria-labelledby="group-choosing-title">
@@ -264,11 +256,11 @@
       <p class="font-bold mb-3" style="color:#f8f5f1;">Follow Bri-Tiles</p>
       <div class="flex flex-wrap gap-x-4 gap-y-2">
 
-        <a href="https#" onclick="alert('Tiktok is coming soon!'); return false;"
+        <a href="#"
            class="inline-flex items-center gap-1 underline"><i data-lucide="music-2"></i><span>TikTok</span></a>
-        <a href="https#" onclick="alert('YouTube is coming soon!'); return false;"
+        <a href="#"
            class="inline-flex items-center gap-1 underline"><i data-lucide="youtube"></i><span>YouTube</span></a>
-        <a href="https#" onclick="alert('Facebook is coming soon!'); return false;"
+        <a href="#"
            class="inline-flex items-center gap-1 underline"><i data-lucide="facebook"></i><span>Facebook</span></a>
 
       </div>
